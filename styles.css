@@ -186,3 +186,25 @@ details p { padding-top: .4rem; }
   font-weight: 600;
   padding-block: .5rem;
 }
+
+.details #travel > .distances {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  border-collapse: collapse;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.distances caption {
+  text-align: left;
+  font: 1.45rem var(--serif);
+  margin-bottom: .5rem;
+}
+.distances th, .distances td {
+  padding: .55rem .4rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.distances th:first-child { text-align: left; }
+.distances thead { background: var(--wash); }
+.distances tbody th { font-weight: 400; }
