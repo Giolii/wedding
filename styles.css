@@ -254,7 +254,7 @@ details p { padding-top: .4rem; }
   height: 1.1em;
   margin-right: .35em;
   vertical-align: -.18em;
-  background: url("places.png") left center / 300% 100% no-repeat;
+  background: url("places.png?v=d4ca6890") left center / 300% 100% no-repeat;
 }
 .distances .church::before { background-position: center; }
 .distances .villa::before { background-position: right center; }
