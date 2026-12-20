@@ -1,11 +1,11 @@
 # Wedding website
 
-Edit `index.html` to add the couple’s names, date, venue, schedule, directions, accommodations, and FAQs.
+Update both `index.html` (English) and `it/index.html` (Italian) with the couple’s names, date, venue, schedule, directions, accommodations, and FAQs. The main site uses the first supported language in the guest’s browser preferences and defaults to English. The English and Italiano links remember the guest’s selection in that browser.
 
 ## Connect RSVPs
 
 1. [Publish your Google Form and copy the responder link](https://support.google.com/docs/answer/2839588).
-2. In `index.html`, find the `Send your RSVP` link. Remove the `hidden` attribute and set its `href` to the responder link. Replace the status message above it with the RSVP deadline.
+2. Find the RSVP button in both pages. Remove the `hidden` attribute and set its `href` to the responder link for that language. Replace the status message above each button with the RSVP deadline.
 3. [Link the form to your response spreadsheet](https://support.google.com/docs/answer/2917686). Keep the spreadsheet private and test a submission from the published site before sending invitations.
 
 ## Publish changes
