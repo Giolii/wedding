@@ -12,4 +12,6 @@ Update both `index.html` (English) and `it/index.html` (Italian) with the couple
 
 GitHub Pages publishes from the root of `main`. Push changes to that branch to update the site. The draft asks search engines to skip indexing it, but anyone with the link can open it.
 
+After changing `styles.css`, update the stylesheet version in both HTML pages to the first eight characters of its SHA-256 hash so returning visitors load the new styles. After each deployment, open the public site in a browser and verify the changed behavior on both language versions before calling the update complete.
+
 You can [connect a domain you already own](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) when you’re ready.
