@@ -16,6 +16,10 @@ body { margin: 0; }
 a { color: inherit; text-underline-offset: .2em; }
 a:focus-visible, summary:focus-visible { outline: 2px solid #805428; outline-offset: 5px; }
 section[id] { scroll-margin-top: 1.5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 [hidden] { display: none !important; }
 
 .skip-link { position: absolute; z-index: 1; padding: .5rem 1rem; background: var(--paper); }
