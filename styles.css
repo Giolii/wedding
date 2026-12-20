@@ -160,3 +160,29 @@ details p { padding-top: .4rem; }
   .details section { grid-template-columns: 1fr; row-gap: .8rem; }
   .details section > :not(h2) { grid-column: 1; }
 }
+
+.details #travel > #travel-map {
+  grid-column: 1 / -1;
+  height: clamp(26rem, 60vh, 34rem);
+  margin-block: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  isolation: isolate;
+}
+#travel-map .travel-pin {
+  background: var(--green);
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #292d2466;
+}
+#travel-map .travel-label {
+  color: var(--ink);
+  font: 600 .8rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+#travel-map .leaflet-popup-content a {
+  display: inline-block;
+  color: var(--green);
+  font-weight: 600;
+  padding-block: .5rem;
+}
