@@ -48,14 +48,22 @@ nav a[href^="#"] {
   gap: .4rem;
   min-height: 2.75rem;
 }
-nav a[href^="#"]::before {
+nav a[href^="#"]::before,
+:is(#schedule-title, #travel-title, #rsvp-title)::before {
   content: "";
+  display: inline-block;
   width: 1.125rem;
   height: 1.125rem;
   background: url("navigation.png") left center / 300% 100% no-repeat;
 }
-nav a[href="#travel"]::before { background-position: center; }
-nav a[href="#rsvp"]::before { background-position: right center; }
+:is(#schedule-title, #travel-title, #rsvp-title)::before {
+  width: .78em;
+  height: .78em;
+  margin-right: .25em;
+  vertical-align: -.06em;
+}
+nav a[href="#travel"]::before, #travel-title::before { background-position: center; }
+nav a[href="#rsvp"]::before, #rsvp-title::before { background-position: right center; }
 @media (max-width: 23rem) {
   nav a[href^="#"] { flex-direction: column; gap: .2rem; }
 }
