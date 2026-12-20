@@ -42,6 +42,23 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 nav { display: flex; flex-wrap: wrap; gap: .35rem clamp(.8rem, 3vw, 2rem); }
 nav a { padding: .35rem 0; font-size: .9rem; }
+nav a[href^="#"] {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+}
+nav a[href^="#"]::before {
+  content: "";
+  width: 1.125rem;
+  height: 1.125rem;
+  background: url("navigation.png") left center / 300% 100% no-repeat;
+}
+nav a[href="#travel"]::before { background-position: center; }
+nav a[href="#rsvp"]::before { background-position: right center; }
+@media (max-width: 23rem) {
+  nav a[href^="#"] { flex-direction: column; gap: .2rem; }
+}
 .languages {
   display: grid;
   grid-template-columns: 1fr 1fr;
