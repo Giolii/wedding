@@ -38,15 +38,38 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 nav { display: flex; flex-wrap: wrap; gap: .35rem clamp(.8rem, 3vw, 2rem); }
 nav a { padding: .35rem 0; font-size: .9rem; }
-.languages { gap: .75rem; }
-.languages a { display: inline-flex; align-items: center; gap: .35rem; }
+.languages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .2rem;
+  padding: .2rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--wash);
+}
+.languages a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 2.75rem;
+  padding: .35rem .65rem;
+  border-radius: .4rem;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.languages a:hover { background: var(--paper); }
+.languages a[aria-current="page"] {
+  background: var(--green);
+  color: var(--paper);
+}
 .languages img {
   width: auto;
   height: .875rem;
   outline: 1px solid rgb(41 45 36 / 18%);
   outline-offset: -1px;
 }
-.languages a[aria-current="page"] { font-weight: 650; text-decoration: none; }
 
 .hero {
   margin-inline: clamp(.75rem, 4vw, 3rem);
