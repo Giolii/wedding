@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8f5ec">
+  <title>Our Wedding</title>
+  <meta name="description" content="Wedding details, travel information, and RSVPs.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="./">Our Wedding</a>
+    <nav aria-label="Main navigation">
+      <a href="#schedule">Schedule</a>
+      <a href="#travel">Travel</a>
+      <a href="#rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="couple">
+      <div class="hero-card">
+        <p class="label">We’re getting married</p>
+        <h1 id="couple">Our Wedding</h1>
+        <p class="hero-date">Date and location to come</p>
+        <a class="button" href="#schedule">Wedding details <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <div class="details">
+      <section id="schedule" aria-labelledby="schedule-title">
+        <h2 id="schedule-title">Schedule</h2>
+        <dl class="schedule">
+          <div>
+            <dt>Ceremony</dt>
+            <dd>Time and venue to be announced.</dd>
+          </div>
+          <div>
+            <dt>Reception</dt>
+            <dd>Time and venue to be announced.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="travel" aria-labelledby="travel-title">
+        <h2 id="travel-title">Travel</h2>
+        <p>Directions, parking, and nearby places to stay will be shared here.</p>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQs</h2>
+        <details>
+          <summary>What should I wear?</summary>
+          <p>Dress code details are coming soon.</p>
+        </details>
+        <details>
+          <summary>When should I arrive?</summary>
+          <p>We’ll share arrival details once the schedule is confirmed.</p>
+        </details>
+      </section>
+    </div>
+
+    <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+      <h2 id="rsvp-title">RSVP</h2>
+      <p>Online RSVPs will open once invitations are sent.</p>
+      <a class="button" hidden>Send your RSVP</a>
+    </section>
+  </main>
+</body>
+</html>
