@@ -122,6 +122,12 @@ h1 span { display: block; }
   text-decoration: none;
 }
 .button:hover { background: #253d28; }
+.directions {
+  margin-top: .5rem;
+  padding: .6rem 1rem;
+  font-size: .9rem;
+  border-radius: .4rem;
+}
 
 .details {
   max-width: 58rem;
