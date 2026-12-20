@@ -68,10 +68,18 @@ nav a { padding: .35rem 0; font-size: .9rem; }
 h1, h2, dt { font-family: var(--serif); font-weight: 400; }
 h1 {
   margin: 0;
-  font-size: clamp(3rem, 9vw, 8rem);
-  line-height: 1;
-  letter-spacing: -.045em;
+  font-size: clamp(2.25rem, 7vw, 6.6rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
   text-wrap: balance;
+}
+h1 span { display: block; }
+.couple-connector {
+  margin-block: .3em;
+  color: var(--green);
+  font-size: .42em;
+  font-style: italic;
+  letter-spacing: normal;
 }
 .hero-date { margin: 1.4rem 0 2rem; color: var(--green); }
 .button {
