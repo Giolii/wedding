@@ -190,7 +190,8 @@ details p { padding-top: .4rem; }
   .details section > :not(h2) { grid-column: 1; }
 }
 
-.details #travel > * { grid-column: 1 / -1; }
+.details #schedule { row-gap: 1.25rem; }
+.details :is(#schedule, #travel) > * { grid-column: 1 / -1; }
 #travel-map {
   height: clamp(26rem, 60vh, 34rem);
   margin-block: 1.25rem;
