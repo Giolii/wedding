@@ -11,6 +11,11 @@
       if (document.referrer.startsWith(location.origin + "/")) return;
     }
 
+    const button = document.querySelector('.hero a[href="#schedule"]').getBoundingClientRect();
+    const originX = button.left + button.width / 2;
+    const originY = Math.min(button.top, innerHeight);
+    if (originY <= 0) return;
+
     const layer = document.createElement("div");
     layer.setAttribute("aria-hidden", "true");
     layer.className = "confetti";
@@ -22,23 +27,45 @@
     for (let i = 0; i < count; i++) {
       const piece = document.createElement("span");
       const size = 5 + Math.random() * 5;
-      const drift = Math.random() * 18 - 9;
+      const spread = (Math.random() - .5) * Math.min(innerWidth, 1200);
+      const rise = originY * (.35 + Math.random() * .58);
+      const fall = innerHeight - originY + 30;
+      const drift = (Math.random() - .5) * 80;
       const spin = (i % 2 ? 1 : -1) * (360 + Math.random() * 540);
       Object.assign(piece.style, {
         position: "absolute",
-        top: "-20px",
-        left: Math.random() * 100 + "%",
+        opacity: 0,
+        top: originY - size + "px",
+        left: originX - size / 2 + "px",
         width: size + "px",
         height: size * 1.55 + "px",
         background: colors[i % colors.length],
         borderRadius: i % 3 ? "1px" : "50%"
       });
       layer.append(piece);
+      // A quick launch slows at the peak, followed by a longer fluttering descent.
       piece.animate([
-        { transform: "translate(0, 0) rotate(0deg) rotateX(0deg)" },
-        { transform: `translate(${drift}vw, 52vh) rotate(${spin / 2}deg) rotateX(350deg)`, opacity: .95 },
-        { transform: `translate(${drift / 2}vw, 105vh) rotate(${spin}deg) rotateX(700deg)`, opacity: 0 }
-      ], { duration: 1800 + Math.random() * 950, delay: Math.random() * 550 });
+        {
+          transform: "translate(0, 0) rotate(0deg) rotateX(0deg)",
+          opacity: 1,
+          easing: "cubic-bezier(.16,.7,.38,1)"
+        },
+        {
+          offset: .32,
+          transform: `translate(${spread * .8}px, ${-rise}px) rotate(${spin * .45}deg) rotateX(300deg)`,
+          opacity: 1,
+          easing: "ease-in"
+        },
+        {
+          offset: .7,
+          transform: `translate(${spread}px, ${(fall - rise) / 2}px) rotate(${spin * .75}deg) rotateX(560deg)`,
+          opacity: .85
+        },
+        {
+          transform: `translate(${spread + drift}px, ${fall}px) rotate(${spin}deg) rotateX(820deg)`,
+          opacity: 0
+        }
+      ], { duration: 2200 + Math.random() * 750, delay: Math.random() * 300 });
     }
 
     function clear() {
