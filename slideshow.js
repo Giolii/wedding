@@ -2,7 +2,7 @@
   const photos = document.querySelector(".hero-photos");
   const toggle = document.querySelector(".photo-toggle");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const directory = new URL(".", photos.firstElementChild.src);
+  const firstPhoto = new URL(photos.firstElementChild.src);
   const queue = [
     "black-tie", "bridge", "lanterns", "steps", "surf", "canyon",
     "fireplace", "spa", "temple", "celebration", "ornament", "sunset"
@@ -29,7 +29,7 @@
     loading = true;
     const next = new Image();
     next.alt = "";
-    next.src = new URL(queue[0] + ".webp", directory).href;
+    next.src = new URL(queue[0] + ".webp" + firstPhoto.search, firstPhoto).href;
     try {
       await next.decode();
       if (!canPlay()) return;

@@ -101,40 +101,52 @@ nav a[href="#rsvp"]::before, #rsvp-title::before { background-position: right ce
 }
 
 .hero {
-  --photo-size: min(49vw, 40rem);
   position: relative;
   isolation: isolate;
-  max-width: 92rem;
+  max-width: 86rem;
   width: 92%;
   margin-inline: auto;
   padding: clamp(.6rem, 2vw, 1.25rem);
-  background: var(--wash);
+  background: var(--green);
   text-align: center;
+  color: var(--paper);
 }
-
-.hero-card {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  min-height: calc(var(--photo-size) - 2 * clamp(.6rem, 2vw, 1.25rem));
-  padding: 2rem calc(var(--photo-size) * .82) 2rem 1rem;
-  border: 1px solid var(--line);
-}
-
-.hero-photos {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 auto;
-  width: var(--photo-size);
-  mask-image: linear-gradient(to right, transparent, black 30%);
-}
-.hero-photos img {
+.hero-photos, .hero-photos img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
+.hero-photos { z-index: -2; }
+.hero-photos img {
+  object-fit: cover;
+  object-position: center top;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 20%, rgb(15 26 18 / 12%) 37%,
+    rgb(15 26 18 / 73%) 60%, rgb(15 26 18 / 88%));
+}
+.hero-card {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  min-height: clamp(36rem, 51vw, 48rem);
+  padding: 1rem 1rem 2.4rem;
+  border: 1px solid rgb(255 250 236 / 55%);
+  text-shadow: 0 2px 8px #162116aa;
+}
+.hero-card h1 span { display: inline; }
+.hero-card .couple-connector, .hero-card .hero-date { color: inherit; }
+.hero-card .button {
+  background: var(--paper);
+  color: var(--green);
+  text-shadow: none;
+}
+.hero-card .button:hover { background: var(--wash); }
 .photo-toggle {
   position: absolute;
   top: 1.6rem;
@@ -149,17 +161,12 @@ nav a[href="#rsvp"]::before, #rsvp-title::before { background-position: right ce
   cursor: pointer;
 }
 @media (max-width: 52rem) {
-  .hero { max-width: 32rem; }
-  .hero-photos {
-    width: 100%;
-    height: auto;
-    bottom: auto;
-    aspect-ratio: 1;
-    mask-image: linear-gradient(to bottom, black 88%, transparent);
-  }
-  .hero-card { padding: 103% .5rem 2rem; }
-  .hero-card h1 { font-size: clamp(2rem, 9vw, 3.5rem); }
-  .hero-card .hero-date { margin-block: 1rem 1.25rem; }
+  .hero-card { min-height: 39rem; padding: 1rem .4rem 1.4rem; }
+  .hero-card h1 { font-size: clamp(2rem, 9vw, 3.4rem); }
+  .hero-card h1 span { display: block; }
+  .hero-card .hero-date { margin-block: .9rem 1.2rem; }
+  .hero-card .label { margin-bottom: .7rem; }
+  .photo-toggle { top: 1rem; right: 1rem; }
 }
 
 .label {
