@@ -101,7 +101,12 @@ nav a[href="#rsvp"]::before, #rsvp-title::before { background-position: right ce
 }
 
 .hero {
-  margin-inline: clamp(.75rem, 4vw, 3rem);
+  --photo-size: min(49vw, 40rem);
+  position: relative;
+  isolation: isolate;
+  max-width: 92rem;
+  width: 92%;
+  margin-inline: auto;
   padding: clamp(.6rem, 2vw, 1.25rem);
   background: var(--wash);
   text-align: center;
@@ -111,9 +116,50 @@ nav a[href="#rsvp"]::before, #rsvp-title::before { background-position: right ce
   display: grid;
   justify-items: center;
   align-content: center;
-  min-height: clamp(23rem, 64vh, 38rem);
-  padding: 2.5rem 1.2rem;
+  min-height: calc(var(--photo-size) - 2 * clamp(.6rem, 2vw, 1.25rem));
+  padding: 2rem calc(var(--photo-size) * .82) 2rem 1rem;
   border: 1px solid var(--line);
+}
+
+.hero-photos {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: var(--photo-size);
+  mask-image: linear-gradient(to right, transparent, black 30%);
+}
+.hero-photos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-toggle {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.6rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff99;
+  color: white;
+  background: #263624bb;
+  font: 600 1rem system-ui;
+  cursor: pointer;
+}
+@media (max-width: 52rem) {
+  .hero { max-width: 32rem; }
+  .hero-photos {
+    width: 100%;
+    height: auto;
+    bottom: auto;
+    aspect-ratio: 1;
+    mask-image: linear-gradient(to bottom, black 88%, transparent);
+  }
+  .hero-card { padding: 103% .5rem 2rem; }
+  .hero-card h1 { font-size: clamp(2rem, 9vw, 3.5rem); }
+  .hero-card .hero-date { margin-block: 1rem 1.25rem; }
 }
 
 .label {
@@ -127,7 +173,7 @@ nav a[href="#rsvp"]::before, #rsvp-title::before { background-position: right ce
 h1, h2, dt { font-family: var(--serif); font-weight: 400; }
 h1 {
   margin: 0;
-  font-size: clamp(2.25rem, 7vw, 6.6rem);
+  font-size: clamp(2rem, 5.2vw, 5.2rem);
   line-height: 1.04;
   letter-spacing: -.035em;
   text-wrap: balance;
