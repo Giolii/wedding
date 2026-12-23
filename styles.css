@@ -247,19 +247,20 @@ h1 span:not(.couple-connector) {
 .button:hover { background: #253d28; }
 .venue {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: .5rem 1rem;
-}
-@media (max-width: 37rem) {
-  .venue { flex-direction: column; align-items: flex-start; }
+  gap: .25rem .6rem;
 }
 .directions {
-  flex-shrink: 0;
-  padding: .6rem 1rem;
-  font-size: .9rem;
+  gap: .35rem;
+  padding: .3rem .65rem;
+  font-size: .8rem;
+  font-weight: 550;
   border-radius: .4rem;
+  background: #dce8d6;
+  color: #30482e;
 }
+.directions:hover { background: #c8ddc1; }
 
 .details {
   max-width: 58rem;
