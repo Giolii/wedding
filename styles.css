@@ -1,6 +1,6 @@
 @font-face {
-  font-family: Allura;
-  src: url("fonts/allura-latin.woff2") format("woff2");
+  font-family: "Mrs Saint Delafield";
+  src: url("fonts/mrs-saint-delafield.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -191,7 +191,7 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(transparent 20%, rgb(15 26 18 / 12%) 37%,
+  background: linear-gradient(transparent 18%, rgb(15 26 18 / 38%) 40%,
     rgb(15 26 18 / 73%) 60%, rgb(15 26 18 / 88%));
 }
 .hero-card {
@@ -203,8 +203,6 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   border: 1px solid rgb(255 250 236 / 55%);
   text-shadow: 0 2px 8px #162116aa;
 }
-.hero-card h1 span { display: inline; }
-.hero-card .couple-connector, .hero-card .hero-date { color: inherit; }
 .hero-card .button {
   background: var(--paper);
   color: var(--green);
@@ -226,34 +224,45 @@ nav a { padding: .35rem 0; font-size: .9rem; }
 }
 @media (max-width: 52rem) {
   .hero-card { min-height: clamp(24rem, 66svh, 36rem); padding: 1rem .4rem 1.4rem; }
-  .hero-card h1 { font-size: clamp(2.1rem, 10vw, 3.6rem); }
-  .hero-card h1 span { display: block; }
-  .hero-card .hero-date { margin-block: .9rem 1.2rem; }
-  .hero-card .label { margin-bottom: .25rem; }
   .photo-toggle { top: 1rem; right: 1rem; }
 }
 
 h2, dt { font-family: var(--serif); font-weight: 400; }
-.hero-card .label, .hero-card h1 {
-  font-family: Allura, var(--serif);
-  font-weight: 400;
+.label, .couple-connector {
+  font-family: "Mrs Saint Delafield", var(--serif);
   text-shadow: 0 1px 5px #101a13, 0 2px 12px #101a13;
 }
 .label {
-  margin: 0 0 .4rem;
-  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
-  line-height: 1.1;
+  margin: 0 0 .18em;
+  font-size: clamp(2.6rem, min(13vw, 7svh), 4.2rem);
+  line-height: 1;
 }
 h1 {
   margin: 0;
-  font-size: clamp(2rem, min(5.3vw, 8svh), 4.4rem);
-  line-height: 1.03;
-  text-wrap: balance;
+  font: 400 clamp(1rem, min(5vw, 3.1svh), 1.75rem)/1.15 var(--serif);
+}
+h1 span { display: block; }
+h1 span:not(.couple-connector) {
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  padding-left: .15em;
 }
 .couple-connector {
-  font-size: .56em;
+  font-size: 1.4em;
+  line-height: 1;
+  margin: .1em 0 0;
 }
-.hero-date { margin: .8rem 0 1.1rem; font-family: var(--serif); font-size: 1.05rem; }
+.hero-date {
+  margin: .8rem 0 1rem;
+  font: 400 clamp(.9rem, 3.8vw, 1.05rem)/1.4 var(--serif);
+  letter-spacing: .045em;
+  text-wrap: balance;
+}
+@media (max-height: 44rem) {
+  .hero-card { padding-bottom: .65rem; }
+  .label { font-size: 2.3rem; }
+  .hero-date { margin-block: .45rem .65rem; }
+}
 .button {
   display: inline-flex;
   align-items: center;
