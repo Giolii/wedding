@@ -99,7 +99,7 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   .languages a { font-size: .78rem; gap: .2rem; }
 }
 #sections a::before,
-:is(#schedule-title, #travel-title)::before {
+.details h2::before {
   content: "";
   display: inline-block;
   width: 1.125rem;
@@ -107,19 +107,19 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   flex-shrink: 0;
   background: url("menu-icons.svg") left center / 500% 100% no-repeat;
 }
-#sections [href="#story"]::before { background-position: 25% center; }
-#sections [href="#stay"]::before { background-position: 50% center; }
-#sections [href="#explore"]::before { background-position: 75% center; }
-#sections [href="#faq"]::before { background-position: right center; }
+#sections [href="#story"]::before, #story-title::before { background-position: 25% center; }
+#sections [href="#stay"]::before, #stay-title::before { background-position: 50% center; }
+#sections [href="#explore"]::before, #explore-title::before { background-position: 75% center; }
+#sections [href="#faq"]::before, #faq-title::before { background-position: right center; }
 #sections :is([href="#schedule"], [href="#travel"])::before,
 :is(#schedule-title, #travel-title)::before {
   background: url("navigation.png") left center / 300% 100% no-repeat;
 }
-:is(#schedule-title, #travel-title)::before {
+.details h2::before {
   width: .78em;
   height: .78em;
   margin-right: .25em;
-  vertical-align: -.06em;
+  margin-top: .17em;
 }
 #sections [href="#travel"]::before, #travel-title::before { background-position: center; }
 .languages {
@@ -293,7 +293,12 @@ h1 span:not(.couple-connector) {
   padding-block: 2rem;
   border-bottom: 1px solid var(--line);
 }
-.details h2 { margin-bottom: 1.25rem; text-wrap: balance; }
+.details h2 {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
 .details h3 { font: 400 1.75rem/1.25 var(--serif); margin: 1.6rem 0 .6rem; color: var(--green); }
 .story-photos {
   display: grid;
