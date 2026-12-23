@@ -4,8 +4,8 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const firstPhoto = new URL(photos.firstElementChild.src);
   const queue = [
-    "black-tie", "bridge", "lanterns", "steps", "surf", "canyon",
-    "fireplace", "spa", "temple", "celebration", "ornament", "sunset"
+    "paris", "pagoda", "sunglasses", "skates", "liberty", "seaside",
+    "sequoia", "palms", "stroll", "shore", "boat"
   ];
   let visible = false;
   let paused = false;
