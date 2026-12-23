@@ -155,10 +155,15 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   outline-offset: -1px;
 }
 
+.invitation {
+  padding: 1rem 1rem .5rem;
+  text-align: center;
+  color: var(--green);
+}
 .hero {
   position: relative;
   isolation: isolate;
-  max-width: clamp(50rem, 130svh, 65rem);
+  max-width: 52rem;
   width: 92%;
   margin-inline: auto;
   padding: clamp(.6rem, 2vw, 1.25rem);
@@ -192,28 +197,25 @@ nav a { padding: .35rem 0; font-size: .9rem; }
 .hero-photos img[src*="bridge."] { --focus: 39%; }
 .hero-photos img[src*="fireplace."] { --focus: 49%; }
 .hero-photos img[src*="temple."] { --focus: 78%; }
-/* Keep both faces above the invitation on closely framed portraits. */
-.hero-photos img:is([src*="canyon."], [src*="spa."], [src*="lanterns."]) {
-  height: 55%;
-  max-width: 65cqh;
-  object-position: center var(--focus, 100%);
-  mask-image: linear-gradient(black 86%, transparent);
+/* Leave room for the button on closely framed portraits. */
+.hero-photos img:is([src*="canyon."], [src*="spa."]) {
+  height: 78%;
+  object-position: center bottom;
+  mask-image: linear-gradient(black 92%, transparent);
 }
-.hero-photos img[src*="canyon."] { width: min(100%, 41cqh); }
-.hero-photos img[src*="lanterns."] { max-width: 50cqh; }
+.hero-photos img[src*="canyon."] { max-width: 58cqh; }
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(transparent 18%, rgb(15 26 18 / 38%) 40%,
-    rgb(15 26 18 / 73%) 60%, rgb(15 26 18 / 88%));
+  background: linear-gradient(transparent 65%, rgb(15 26 18 / 68%));
 }
 .hero-card {
   display: grid;
   justify-items: center;
   align-content: end;
-  min-height: clamp(26rem, 60svh, 34rem);
+  min-height: clamp(16rem, 100svh - 27rem, 32rem);
   padding: 1rem 1rem 1.4rem;
   border: 1px solid rgb(255 250 236 / 55%);
   text-shadow: 0 2px 8px #162116aa;
@@ -238,14 +240,13 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   cursor: pointer;
 }
 @media (max-width: 52rem) {
-  .hero-card { min-height: clamp(24rem, 66svh, 36rem); padding: 1rem .4rem 1.4rem; }
+  .hero-card { min-height: clamp(12rem, 100svh - 23.5rem, 33rem); padding: 1rem .4rem 1.4rem; }
   .photo-toggle { top: 1rem; right: 1rem; }
 }
 
 h2, dt { font-family: var(--serif); font-weight: 400; }
 .label, .couple-connector {
   font-family: var(--script);
-  text-shadow: 0 1px 5px #101a13, 0 2px 12px #101a13;
 }
 .label {
   margin: 0 0 .18em;
@@ -274,6 +275,7 @@ h1 span:not(.couple-connector) {
   text-wrap: balance;
 }
 @media (max-height: 44rem) {
+  .invitation { padding-block: .25rem; }
   .hero-card { padding-bottom: .65rem; }
   .label { font-size: 2.3rem; }
   .hero-date { margin-block: .45rem .65rem; }

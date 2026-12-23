@@ -9,7 +9,7 @@
   <meta name="description" content="The wedding of Dalila Cavallaro and Luigi Olianas on August 24, 2027, in Rizziconi, Italy.">
   <link rel="preload" href="fonts/mrs-saint-delafield.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles.css?v=a89f9672">
+  <link rel="stylesheet" href="styles.css?v=fa758462">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <script src="language.js"></script>
   <script defer src="confetti.js?v=aab47dcc"></script>
@@ -21,7 +21,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="./?lang=en&amp;v=a89f9672">Our Wedding</a>
+    <a class="wordmark" href="./?lang=en&amp;v=fa758462">Our Wedding</a>
     <button class="menu-toggle" hidden aria-controls="sections" aria-expanded="false">Menu</button>
     <nav id="sections" aria-label="Main navigation">
       <a href="#welcome">Welcome</a>
@@ -33,18 +33,14 @@
       <a href="#faq">Frequently Asked Questions</a>
     </nav>
     <nav class="languages" aria-label="Language">
-      <a href="./?lang=en&amp;v=a89f9672" lang="en" hreflang="en" aria-current="page"><img src="flags/us.png" alt="" width="27" height="14"> English</a>
-      <a href="it/?lang=it&amp;v=a89f9672" lang="it" hreflang="it"><img src="flags/it.png" alt="" width="21" height="14"> Italiano</a>
+      <a href="./?lang=en&amp;v=fa758462" lang="en" hreflang="en" aria-current="page"><img src="flags/us.png" alt="" width="27" height="14"> English</a>
+      <a href="it/?lang=it&amp;v=fa758462" lang="it" hreflang="it"><img src="flags/it.png" alt="" width="21" height="14"> Italiano</a>
     </nav>
   </header>
 
   <main id="main">
-    <section id="welcome" class="hero" aria-labelledby="couple">
-      <div class="hero-photos" aria-hidden="true">
-        <img src="photos/sunset.webp?v=1ca3ca3e" alt="" fetchpriority="high">
-      </div>
-      <button class="photo-toggle" hidden aria-label="Pause slideshow" data-pause="Pause slideshow" data-play="Play slideshow">Ⅱ</button>
-      <div class="hero-card">
+    <section id="welcome" aria-labelledby="couple">
+      <div class="invitation">
         <p class="label">The Wedding of</p>
         <h1 id="couple">
           <span>Dalila Cavallaro</span>
@@ -52,7 +48,15 @@
           <span>Luigi Olianas</span>
         </h1>
         <p class="hero-date"><time datetime="2027-08-24">Tuesday, August 24, 2027</time> <span>·</span> Rizziconi, Italy</p>
-        <a class="button" href="#schedule">Wedding details <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero">
+        <div class="hero-photos" aria-hidden="true">
+          <img src="photos/sunset.webp?v=1ca3ca3e" alt="" fetchpriority="high">
+        </div>
+        <button class="photo-toggle" hidden aria-label="Pause slideshow" data-pause="Pause slideshow" data-play="Play slideshow">Ⅱ</button>
+        <div class="hero-card">
+          <a class="button" href="#schedule">Wedding details <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </section>
 
