@@ -161,32 +161,25 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   color: var(--green);
 }
 .hero {
+  --slide-height: clamp(15rem, 100svh - 28rem, 32rem);
   position: relative;
-  isolation: isolate;
-  max-width: 52rem;
-  width: 92%;
+  width: min(92%, var(--slide-height) * .8);
   margin-inline: auto;
-  padding: clamp(.6rem, 2vw, 1.25rem);
-  background: var(--green);
   text-align: center;
-  color: var(--paper);
 }
-.hero-photos, .hero-photos img {
+.hero-photos {
+  position: relative;
+  height: var(--slide-height);
+  overflow: hidden;
+  border-radius: .5rem;
+}
+.hero-photos img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-.hero-photos {
-  z-index: -2;
-  container-type: size;
-  overflow: hidden;
-}
-.hero-photos img {
   object-fit: cover;
   object-position: center var(--focus, 30%);
-  margin-inline: auto;
-  max-width: 90cqh;
 }
 .hero-photos img[src*="sunset."] { --focus: 10%; }
 .hero-photos img[src*="black-tie."] { --focus: 7%; }
@@ -197,51 +190,36 @@ nav a { padding: .35rem 0; font-size: .9rem; }
 .hero-photos img[src*="bridge."] { --focus: 39%; }
 .hero-photos img[src*="fireplace."] { --focus: 49%; }
 .hero-photos img[src*="temple."] { --focus: 78%; }
-/* Leave room for the button on closely framed portraits. */
-.hero-photos img:is([src*="canyon."], [src*="spa."]) {
-  height: 78%;
-  object-position: center bottom;
-  mask-image: linear-gradient(black 92%, transparent);
-}
-.hero-photos img[src*="canyon."] { max-width: 58cqh; }
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(transparent 65%, rgb(15 26 18 / 68%));
-}
+.hero-photos img[src*="spa."] { --focus: 100%; }
 .hero-card {
-  display: grid;
-  justify-items: center;
-  align-content: end;
-  min-height: clamp(16rem, 100svh - 27rem, 32rem);
-  padding: 1rem 1rem 1.4rem;
-  border: 1px solid rgb(255 250 236 / 55%);
-  text-shadow: 0 2px 8px #162116aa;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  margin-top: -1rem;
 }
 .hero-card .button {
   background: var(--paper);
   color: var(--green);
-  text-shadow: none;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  padding-inline: .85rem;
 }
 .hero-card .button:hover { background: var(--wash); }
 .photo-toggle {
   position: absolute;
-  top: 1.6rem;
-  right: 1.6rem;
+  top: .7rem;
+  right: .7rem;
   width: 44px;
   height: 44px;
   border-radius: 50%;
   border: 1px solid #ffffff99;
   color: white;
-  background: #263624bb;
+  background: rgb(0 0 0 / 45%);
   font: 600 1rem system-ui;
   cursor: pointer;
 }
 @media (max-width: 52rem) {
-  .hero-card { min-height: clamp(12rem, 100svh - 23.5rem, 33rem); padding: 1rem .4rem 1.4rem; }
-  .photo-toggle { top: 1rem; right: 1rem; }
+  .hero { --slide-height: clamp(10rem, 100svh - 25rem, 32rem); }
 }
 
 h2, dt { font-family: var(--serif); font-weight: 400; }
@@ -276,7 +254,6 @@ h1 span:not(.couple-connector) {
 }
 @media (max-height: 44rem) {
   .invitation { padding-block: .25rem; }
-  .hero-card { padding-bottom: .65rem; }
   .label { font-size: 2.3rem; }
   .hero-date { margin-block: .45rem .65rem; }
 }
