@@ -107,7 +107,6 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   flex-shrink: 0;
   background: url("menu-icons.svg") left center / 500% 100% no-repeat;
 }
-#sections [href="#story"]::before, #story-title::before { background-position: 25% center; }
 #sections [href="#stay"]::before, #stay-title::before { background-position: 50% center; }
 #sections [href="#explore"]::before, #explore-title::before { background-position: 75% center; }
 #sections [href="#faq"]::before, #faq-title::before { background-position: right center; }
@@ -293,17 +292,6 @@ h1 span:not(.couple-connector) {
   text-wrap: balance;
 }
 .details h3 { font: 400 1.75rem/1.25 var(--serif); margin: 1.6rem 0 .6rem; color: var(--green); }
-.story-photos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.4rem, 1.5vw, 1rem);
-  margin-top: 1.5rem;
-}
-.story-photos img {
-  width: 100%;
-  height: auto;
-  border-radius: .5rem;
-}
 .providers, .rentals { padding: 0; list-style: none; margin: 0; }
 .providers li {
   display: grid;
