@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="24" viewBox="0 0 120 24" fill="none" stroke="#364934" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Welcome -->
+  <path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/>
+  <!-- Our Story -->
+  <path transform="translate(24)" d="M12 21 3.7 12.5C-1 7.5 5 0 10 4.7l2 2 2-2C19 0 25 7.5 20.3 12.5Z"/>
+  <!-- Where to Stay -->
+  <g transform="translate(48)">
+    <path d="M2 5v15m20 0v-7a3 3 0 0 0-3-3h-8v6M2 16h20"/>
+    <circle cx="6.5" cy="11" r="2"/>
+  </g>
+  <!-- Explore Calabria -->
+  <g transform="translate(72)">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="m17 7-3 7-7 3 3-7Z"/>
+  </g>
+  <!-- Frequently Asked Questions -->
+  <g transform="translate(96)">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M9 9a3 3 0 1 1 5 2.2c-1 .8-2 1.1-2 2.8M12 17h.01"/>
+  </g>
+</svg>
