@@ -151,11 +151,35 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   width: 100%;
   height: 100%;
 }
-.hero-photos { z-index: -2; }
+.hero-photos {
+  z-index: -2;
+  container-type: size;
+  overflow: hidden;
+}
 .hero-photos img {
   object-fit: cover;
-  object-position: center top;
+  object-position: center var(--focus, 30%);
+  margin-inline: auto;
+  max-width: 90cqh;
 }
+.hero-photos img[src*="sunset."] { --focus: 10%; }
+.hero-photos img[src*="black-tie."] { --focus: 7%; }
+.hero-photos img[src*="ornament."] { --focus: 60%; }
+.hero-photos img[src*="surf."] { --focus: 60%; }
+.hero-photos img[src*="celebration."] { --focus: 86%; }
+.hero-photos img[src*="lanterns."] { --focus: 52%; }
+.hero-photos img[src*="bridge."] { --focus: 39%; }
+.hero-photos img[src*="fireplace."] { --focus: 49%; }
+.hero-photos img[src*="temple."] { --focus: 78%; }
+/* Keep both faces above the invitation on closely framed portraits. */
+.hero-photos img:is([src*="canyon."], [src*="spa."], [src*="lanterns."]) {
+  height: 55%;
+  max-width: 65cqh;
+  object-position: center var(--focus, 100%);
+  mask-image: linear-gradient(black 86%, transparent);
+}
+.hero-photos img[src*="canyon."] { width: min(100%, 41cqh); }
+.hero-photos img[src*="lanterns."] { max-width: 50cqh; }
 .hero::before {
   content: "";
   position: absolute;
