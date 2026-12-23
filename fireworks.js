@@ -12,8 +12,8 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     try {
-      if (sessionStorage.getItem("wedding-fireworks")) return;
-      sessionStorage.setItem("wedding-fireworks", "played");
+      if (sessionStorage.getItem("wedding-fireworks-v2")) return;
+      sessionStorage.setItem("wedding-fireworks-v2", "played");
     } catch {
       if (document.referrer.startsWith(location.origin + "/")) return;
     }
@@ -28,27 +28,75 @@
     ctx.scale(scale, scale);
     ctx.lineCap = "round";
 
-    const narrow = innerWidth < 600;
-    const spread = narrow ? innerWidth * .38 : Math.min(innerWidth * .29, 430);
-    const radius = Math.min(innerWidth * (narrow ? .14 : .2), y * .23, 155);
-    const gold = "#c1882d";
-    const colors = [gold, "#60815f", "#ba6851"];
-    const count = narrow ? 36 : 60;
-    const shells = [-1, 1, -.82, .88].map((side, i) => ({
-      delay: i * .43,
-      dx: side * spread,
-      rise: y * [.54, .67, .78, .48][i],
-      sparks: Array.from({length: count}, (_, j) => {
-        const angle = (j + Math.random() * .6) * 2 * Math.PI / count;
-        const speed = radius * (.45 + Math.random() * .65);
+    const compact = innerWidth < 700;
+    const spread = Math.min(innerWidth * (compact ? .39 : .32), 510);
+    const radius = Math.min(innerWidth * (compact ? .18 : .16), y * .22, 174);
+    const gold = "#c18020";
+    const rose = "#cb5465";
+    const jade = "#338675";
+
+    // Cache the soft halo and the four-point glint instead of blurring each spark.
+    function glint(color) {
+      const sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 48;
+      const brush = sprite.getContext("2d");
+      const glow = brush.createRadialGradient(24, 24, 0, 24, 24, 24);
+      glow.addColorStop(0, color);
+      glow.addColorStop(.25, color + "85");
+      glow.addColorStop(1, color + "00");
+      brush.fillStyle = glow;
+      brush.fillRect(0, 0, 48, 48);
+      brush.translate(24, 24);
+      brush.fillStyle = "#fff9d8";
+      brush.beginPath();
+      brush.moveTo(0, -21);
+      for (let i = 0; i < 4; i++) {
+        brush.quadraticCurveTo(2, -2, 21, 0);
+        brush.rotate(Math.PI / 2);
+      }
+      brush.fill();
+      return sprite;
+    }
+    const stars = new Map([gold, rose, jade].map(color => [color, glint(color)]));
+    function shine(px, py, color, size, alpha) {
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(stars.get(color), px - size / 2, py - size / 2, size, size);
+    }
+
+    // Launch time, horizontal offset, height, size, tint and burst shape.
+    const cues = [
+      [0, -.92, .58, .9, gold],
+      [.22, .91, .67, 1, rose],
+      [.57, -.74, .76, .65, jade],
+      [.84, 1.14, .40, .72, gold],
+      [1.2, -1.12, .36, .75, rose],
+      [1.53, .75, .54, .88, jade],
+      [1.95, -.85, .53, .95, gold],
+      [2.12, 1.08, .72, .72, gold],
+      [2.52, -.94, .69, 1, rose, true],
+      [2.65, .94, .67, 1, rose, true]
+    ];
+    const shells = cues.map(([delay, side, height, size, color, heart]) => {
+      const count = compact ? 44 : 76;
+      const r = radius * size * (compact && heart ? .44 : 1);
+      const dx = compact
+        ? Math.sign(side) * (heart ? innerWidth * .412 : spread * (.92 + .08 * Math.abs(side)))
+        : side * spread;
+      const sparks = Array.from({length: count}, (_, i) => {
+        const angle = (i + Math.random() * .35) * 2 * Math.PI / count;
+        const inner = !heart && i % 3 === 0;
+        const speed = r * (inner ? .43 : .85) * (.9 + Math.random() * .35);
+        const horizontal = heart ? Math.sin(angle) ** 3 * r : Math.cos(angle) * speed;
+        const vertical = heart ? r * (-13 * Math.cos(angle) + 5 * Math.cos(2 * angle)
+          + 2 * Math.cos(3 * angle) + Math.cos(4 * angle)) / 16 : Math.sin(angle) * speed;
         return {
-          dx: Math.cos(angle) * speed,
-          dy: Math.sin(angle) * speed,
-          life: 1 + Math.random() * .65,
-          color: j % 3 ? colors[i % colors.length] : "#e2ab45"
+          dx: horizontal, dy: vertical, phase: Math.random() * 6.28,
+          life: 1.05 + Math.random() * .55,
+          tint: inner || i % 5 === 0 ? gold : color
         };
-      })
-    }));
+      });
+      return {delay, dx, rise: height * y, sparks, heart, color};
+    });
 
     function streak(ax, ay, bx, by, color, alpha, width) {
       ctx.globalAlpha = alpha;
@@ -60,36 +108,51 @@
       ctx.stroke();
     }
 
-    // The shells slow as they rise. After the burst, drag slows the sparks
-    // while gravity bends their trails down toward the ground.
-    function draw(shell, age) {
-      if (age < 0) return;
-      const {dx, rise, sparks} = shell;
-      const t = age - .8;
+    const flight = .72;
+    function draw({dx, rise, sparks, heart, color}, age) {
+      if (age < 0 || age > flight + 1.6) return;
+      const t = age - flight;
       if (t < 0) {
-        const u = age / .8;
+        const u = age / flight;
         const height = v => y - rise * v * (1.65 - .65 * v);
-        for (let i = 0; i < 10; i++) {
-          const v = u - i * .014;
+        for (let i = 0; i < 16; i++) {
+          const v = u - i * .012;
           if (v <= 0) break;
-          const prev = Math.max(0, v - .014);
-          streak(x + dx * prev, height(prev), x + dx * v, height(v), gold, 1 - i / 10, i ? 1.8 : 3.5);
+          const prev = Math.max(0, v - .012);
+          streak(x + dx * prev, height(prev), x + dx * v, height(v), gold, 1 - i / 16, 2.5 - i * .12);
+          if (i % 3 === 1) shine(x + dx * v + Math.sin(i * 4) * i, height(v) + i, gold, 9, .7);
         }
+        shine(x + dx * u, height(u), gold, 22, 1);
         return;
       }
-      const distance = s => 1 - Math.exp(-3.5 * s);
-      const fall = s => radius * .34 * s * s;
+
       const cx = x + dx, cy = y - rise;
-      for (const spark of sparks) {
+      if (t < .3) shine(cx, cy, color, radius * (.35 + t), 1 - t / .3);
+      // Air drag slows the outward motion while gravity bends each trail.
+      const gravity = radius * (heart ? .09 : .32);
+      const distance = s => 1 - Math.exp(-3.9 * s);
+      const trail = heart ? .048 : .065;
+      const points = [];
+      for (let i = 0; i <= 5; i++) {
+        const a = Math.max(0, t - i * trail);
+        points.push({d: distance(a), fall: gravity * a * a});
+      }
+      for (let j = 0; j < sparks.length; j++) {
+        const spark = sparks[j];
         if (t >= spark.life) continue;
         const opacity = 1 - (t / spark.life) ** 2;
-        for (let i = 0; i < 4; i++) {
-          const a = t - i * .055;
-          if (a <= 0) break;
-          const b = Math.max(0, a - .055);
-          streak(cx + spark.dx * distance(b), cy + spark.dy * distance(b) + fall(b),
-            cx + spark.dx * distance(a), cy + spark.dy * distance(a) + fall(a),
-            spark.color, opacity * (1 - i / 4), i ? 1.7 : 3);
+        let px = cx + spark.dx * points[0].d;
+        let py = cy + spark.dy * points[0].d + points[0].fall;
+        const pulse = .5 + .5 * Math.sin(12 * t + spark.phase);
+        if (j % 3 === 0) shine(px, py, spark.tint, (compact ? 6 : 9) + 10 * pulse, opacity);
+        for (let i = 1; i < points.length; i++) {
+          const q = points[i];
+          const nx = cx + spark.dx * q.d;
+          const ny = cy + spark.dy * q.d + q.fall;
+          streak(px, py, nx, ny, spark.tint, opacity * (1 - (i - 1) / 5), i === 1 ? (heart ? 3.2 : 2.6) : 1.5);
+          if (!q.d) break;
+          px = nx;
+          py = ny;
         }
       }
     }
@@ -105,7 +168,7 @@
     const start = performance.now();
     function animate(now) {
       const elapsed = (now - start) / 1000;
-      if (elapsed >= 3.75) return clear();
+      if (elapsed >= 5) return clear();
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       for (const shell of shells) draw(shell, elapsed - shell.delay);
       frame = requestAnimationFrame(animate);
