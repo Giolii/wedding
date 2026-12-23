@@ -79,6 +79,11 @@ nav a { padding: .35rem 0; font-size: .9rem; }
 }
 .menu-toggle::before { content: "☰"; margin-right: .5rem; }
 .menu-toggle[aria-expanded="true"]::before { content: "×"; }
+@media (78rem < width <= 87rem) {
+  .site-header { padding-inline: 2vw; }
+  #sections { column-gap: .6rem; }
+  #sections a { font-size: .85rem; }
+}
 @media (max-width: 78rem) {
   #sections { flex-direction: column; }
   .menu-toggle { margin-left: auto; }
@@ -93,12 +98,21 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   .site-header { padding-inline: .6rem; }
   .languages a { font-size: .78rem; gap: .2rem; }
 }
-#sections :is([href="#schedule"], [href="#travel"])::before,
+#sections a::before,
 :is(#schedule-title, #travel-title)::before {
   content: "";
   display: inline-block;
   width: 1.125rem;
   height: 1.125rem;
+  flex-shrink: 0;
+  background: url("menu-icons.svg") left center / 500% 100% no-repeat;
+}
+#sections [href="#story"]::before { background-position: 25% center; }
+#sections [href="#stay"]::before { background-position: 50% center; }
+#sections [href="#explore"]::before { background-position: 75% center; }
+#sections [href="#faq"]::before { background-position: right center; }
+#sections :is([href="#schedule"], [href="#travel"])::before,
+:is(#schedule-title, #travel-title)::before {
   background: url("navigation.png") left center / 300% 100% no-repeat;
 }
 :is(#schedule-title, #travel-title)::before {
