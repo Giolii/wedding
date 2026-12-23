@@ -8,33 +8,39 @@
   <title>Dalila &amp; Luigi’s Wedding</title>
   <meta name="description" content="The wedding of Dalila Cavallaro and Luigi Olianas on August 24, 2027, in Rizziconi, Italy.">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles.css?v=09d04097">
+  <link rel="stylesheet" href="styles.css?v=89ecfb88">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <script src="language.js"></script>
   <script defer src="confetti.js?v=aab47dcc"></script>
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
-  <script defer src="map.js?v=09d04097"></script>
-  <script defer src="slideshow.js?v=09d04097"></script>
+  <script defer src="map.js?v=89ecfb88"></script>
+  <script defer src="slideshow.js?v=89ecfb88"></script>
+  <script defer src="menu.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="./?lang=en&amp;v=09d04097">Our Wedding</a>
-    <nav aria-label="Main navigation">
-      <a href="#schedule">Schedule</a>
-      <a href="#travel">Travel</a>
-      <a href="#rsvp">RSVP</a>
+    <a class="wordmark" href="./?lang=en&amp;v=89ecfb88">Our Wedding</a>
+    <button class="menu-toggle" hidden aria-controls="sections" aria-expanded="false">Menu</button>
+    <nav id="sections" aria-label="Main navigation">
+      <a href="#welcome">Welcome</a>
+      <a href="#story">Our Story</a>
+      <a href="#schedule">Wedding Celebrations</a>
+      <a href="#travel">Travel &amp; Transportation</a>
+      <a href="#stay">Where to Stay</a>
+      <a href="#explore">Explore Calabria – Through Our Eyes</a>
+      <a href="#faq">Frequently Asked Questions</a>
     </nav>
     <nav class="languages" aria-label="Language">
-      <a href="./?lang=en&amp;v=09d04097" lang="en" hreflang="en" aria-current="page"><img src="flags/us.png" alt="" width="27" height="14"> English</a>
-      <a href="it/?lang=it&amp;v=09d04097" lang="it" hreflang="it"><img src="flags/it.png" alt="" width="21" height="14"> Italiano</a>
+      <a href="./?lang=en&amp;v=89ecfb88" lang="en" hreflang="en" aria-current="page"><img src="flags/us.png" alt="" width="27" height="14"> English</a>
+      <a href="it/?lang=it&amp;v=89ecfb88" lang="it" hreflang="it"><img src="flags/it.png" alt="" width="21" height="14"> Italiano</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="couple">
+    <section id="welcome" class="hero" aria-labelledby="couple">
       <div class="hero-photos" aria-hidden="true">
-        <img src="photos/sunset.webp?v=09d04097" alt="" fetchpriority="high">
+        <img src="photos/sunset.webp?v=89ecfb88" alt="" fetchpriority="high">
       </div>
       <button class="photo-toggle" hidden aria-label="Pause slideshow" data-pause="Pause slideshow" data-play="Play slideshow">Ⅱ</button>
       <div class="hero-card">
@@ -50,9 +56,26 @@
     </section>
 
     <div class="details">
+      <section id="story" aria-labelledby="story-title">
+        <h2 id="story-title">Our Story</h2>
+        <p>From the Golden Gate Bridge to the streets of Tokyo, here are a few moments from our life together. Our next stop is Calabria, and we can’t wait to share it with you.</p>
+        <div class="story-photos">
+          <img loading="lazy" src="photos/bridge.webp?v=89ecfb88" alt="Together at the Golden Gate Bridge">
+          <img loading="lazy" src="photos/temple.webp?v=89ecfb88" alt="A winter day in Tokyo">
+          <img loading="lazy" src="photos/black-tie.webp?v=89ecfb88" alt="Dalila and Luigi smiling at each other">
+        </div>
+      </section>
+
       <section id="schedule" aria-labelledby="schedule-title">
-        <h2 id="schedule-title">Schedule</h2>
+        <h2 id="schedule-title">Wedding Celebrations</h2>
+        <h3>Monday, August 23 · The serenata</h3>
+        <p>The night before the wedding, join us at Dalila’s family home in Rizziconi. Luigi will serenade Dalila, and we’ll spend the evening together with music and food. We’ll share the address and meeting time closer to the wedding.</p>
+        <h3>Tuesday, August 24 · The wedding</h3>
         <dl class="schedule">
+          <div>
+            <dt>Wedding procession</dt>
+            <dd>Guests of the bride are invited to meet at Dalila’s family home in Rizziconi around 3:30–3:45 p.m. (time to be confirmed). We’ll walk to the church together. It’s about three minutes away.</dd>
+          </div>
           <div>
             <dt>Ceremony</dt>
             <dd><time datetime="2027-08-24T16:00">4:00 p.m.</time></dd>
@@ -60,10 +83,15 @@
               <span>Chiesa Madre di San Teodoro Martire, Rizziconi</span>
               <a class="button directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chiesa+San+Teodoro+Martire+Rizziconi+Italy" aria-label="Get directions to the church">Get directions <span aria-hidden="true">↗</span></a>
             </dd>
+            <dd>The ceremony lasts about an hour. Please stay for a group photo afterward.</dd>
           </div>
           <div>
-            <dt>Reception</dt>
-            <dd><time datetime="2027-08-24T18:00">6:00 p.m.</time></dd>
+            <dt>Departure for Villa Grandinetti</dt>
+            <dd><time datetime="2027-08-24T17:30">5:30 p.m.</time> · Allow about an hour for the drive.</dd>
+          </div>
+          <div>
+            <dt>Reception and welcome drinks</dt>
+            <dd><time datetime="2027-08-24T18:30">6:30 p.m.</time></dd>
             <dd class="venue">
               <span>Villa Grandinetti</span>
               <a class="button directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Villa+Grandinetti+Nocera+Terinese+Italy" aria-label="Get directions to Villa Grandinetti">Get directions <span aria-hidden="true">↗</span></a>
@@ -77,7 +105,7 @@
       </section>
 
       <section id="travel" aria-labelledby="travel-title">
-        <h2 id="travel-title">Travel</h2>
+        <h2 id="travel-title">Travel &amp; Transportation</h2>
         <div id="travel-map" role="region" aria-label="Airports and wedding venues" hidden></div>
         <table class="distances">
           <caption>Estimated driving distances and times</caption>
@@ -122,6 +150,10 @@
             <dd>If you’re spending a few days elsewhere in Italy or Europe first, take a look at flights to Reggio Calabria (REG) from your last stop. It may be the easier way to get to us.</dd>
           </div>
           <div>
+            <dt>By train</dt>
+            <dd>For the ceremony, look for trains to Gioia Tauro and arrange a ride to the church. Lamezia Terme Centrale is convenient for Villa Grandinetti, about 15 minutes away by car.</dd>
+          </div>
+          <div>
             <dt>Getting to Rizziconi</dt>
             <dd>From either airport, you can rent a car or arrange a ride to Rizziconi in advance.</dd>
           </div>
@@ -129,11 +161,66 @@
             <dt>On the wedding day</dt>
             <dd>All times are local to Italy. Join us at <a href="https://www.google.com/maps/search/?api=1&amp;query=Chiesa+San+Teodoro+Martire+Rizziconi+Italy">the church in Rizziconi</a> at 4:00 p.m. After the ceremony, we’ll head to <a href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Grandinetti+Nocera+Terinese+Italy">Villa Grandinetti in Nocera Terinese</a>. Please plan a ride between the two towns.</dd>
           </div>
+          <div>
+            <dt>Wedding shuttles</dt>
+            <dd>If you won’t be renting a car, please talk to us before booking your stay. We’re looking into shuttles to the church, on to the reception and back to selected areas afterward. We’ll share routes and pickup times once confirmed.</dd>
+          </div>
+        </dl>
+        <h3>Train and airline contacts</h3>
+        <ul class="providers">
+          <li><strong>Trenitalia</strong> <a href="https://www.trenitalia.com/en.html">Book</a> <a href="https://www.trenitalia.com/en/information/our-call-centers.html">Contact</a></li>
+          <li><strong>ITA Airways</strong> <a href="https://www.ita-airways.com/us/en">Book</a> <a href="https://www.ita-airways.com/us/en/help-and-contact">Contact</a></li>
+          <li><strong>Ryanair</strong> <a href="https://www.ryanair.com/gb/en">Book</a> <a href="https://help.ryanair.com/hc/en-gb/categories/12504593426961-Contact-Us">Contact</a></li>
+        </ul>
+        <h3>Car rentals</h3>
+        <ul class="rentals">
+          <li><a href="https://www.locautorent.com/en/car-rental/locations/calabria/">Locauto · Calabria locations</a></li>
+          <li><a href="https://www.europcar.com/en-us/places/car-rental-italy/lamezia-terme/lamezia-airport">Europcar · Lamezia Terme Airport</a></li>
+        </ul>
+      </section>
+
+      <section id="stay" aria-labelledby="stay-title">
+        <h2 id="stay-title">Where to Stay</h2>
+        <dl class="schedule">
+          <div>
+            <dt>Near Rizziconi</dt>
+            <dd>Stay in Rizziconi, Gioia Tauro or Palmi for the serenata and church ceremony. This is also a good base for exploring the Costa Viola. Plan your ride back after the reception.</dd>
+          </div>
+          <div>
+            <dt>Near Villa Grandinetti</dt>
+            <dd>Choose Nocera Terinese or Falerna Marina for a shorter trip back after the party and easy access to Lamezia Terme Airport. You’ll need a ride to Rizziconi for the serenata and ceremony.</dd>
+          </div>
+          <div>
+            <dt>Split your stay</dt>
+            <dd>If you’re renting a car, spend August 23 near Rizziconi and August 24 near the villa. Ask both hotels about check-in, late checkout and luggage storage before the wedding day.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="explore" aria-labelledby="explore-title">
+        <h2 id="explore-title">Explore Calabria – Through Our Eyes</h2>
+        <dl class="schedule">
+          <div>
+            <dt>Scilla · Dalila’s favorite</dt>
+            <dd>Take the train to skip the summer parking hunt. Wander the lanes of Chianalea, try a grilled swordfish sandwich at Civico 5 and stay for sunset by the water.</dd>
+          </div>
+          <div>
+            <dt>Palmi · A day on the Costa Viola</dt>
+            <dd>Start with granita and brioche at Graniteria Caratozzolo. Spend the day at Tonnara, look for the olive tree growing on the rock off Ulivarella beach, then watch the sunset from Monte Sant’Elia.</dd>
+          </div>
+          <div>
+            <dt>Reggio Calabria · A city day</dt>
+            <dd>Visit the Riace Bronzes at the National Archaeological Museum, stroll along Lungomare Falcomatà and stop at the little green Gelato Cesare kiosk for a brioche filled with gelato.</dd>
+          </div>
+          <div>
+            <dt>Pizzo · A sweet detour</dt>
+            <dd>Make time for a tartufo di Pizzo at Gelateria Ercole. Break into the handmade gelato to find the soft chocolate center.</dd>
+          </div>
         </dl>
       </section>
 
       <section id="faq" aria-labelledby="faq-title">
-        <h2 id="faq-title">FAQs</h2>
+        <h2 id="faq-title">Frequently Asked Questions</h2>
         <details>
           <summary>What should I wear?</summary>
           <p>Our dress code is <strong>Black Tie</strong>.</p>
@@ -142,14 +229,14 @@
           <summary>When should I arrive?</summary>
           <p>The ceremony begins at 4:00 p.m. local time.</p>
         </details>
+        <details id="rsvp">
+          <summary>How do I RSVP?</summary>
+          <p>Online RSVPs will open once invitations are sent.</p>
+          <a class="button" hidden>Send your RSVP</a>
+        </details>
       </section>
-    </div>
 
-    <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
-      <h2 id="rsvp-title">RSVP</h2>
-      <p>Online RSVPs will open once invitations are sent.</p>
-      <a class="button" hidden>Send your RSVP</a>
-    </section>
+    </div>
   </main>
 </body>
 </html>
