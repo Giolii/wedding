@@ -1,27 +1,5 @@
 (() => {
   const menu = document.querySelector("#sections");
-  const toggle = document.querySelector(".menu-toggle");
-  const compact = matchMedia("(max-width: 78rem)");
-
-  function setMenu(open) {
-    toggle.hidden = !compact.matches;
-    toggle.setAttribute("aria-expanded", String(open));
-    menu.hidden = compact.matches && !open;
-  }
-
-  setMenu(false);
-  compact.addEventListener("change", () => setMenu(false));
-  toggle.addEventListener("click", () => setMenu(menu.hidden));
-  menu.addEventListener("click", event => {
-    if (event.target.closest("a")) setMenu(false);
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && compact.matches && !menu.hidden) {
-      setMenu(false);
-      toggle.focus();
-    }
-  });
-
   // Reuse the translated links so the sidebar and header always match.
   const header = document.querySelector(".site-header");
   const sidebar = document.createElement("div");
@@ -32,7 +10,7 @@
   picker.setAttribute("aria-controls", "section-links");
   const links = menu.cloneNode(true);
   links.id = "section-links";
-  links.hidden = false;
+  header.classList.add("has-index");
   links.setAttribute("aria-label", document.documentElement.lang === "it" ? "Indice" : "Page sections");
   sidebar.append(picker, links);
   header.after(sidebar);
@@ -66,11 +44,6 @@
 
   let current;
   function trackSection() {
-    const hide = header.getBoundingClientRect().bottom > 0;
-    if (sidebar.hidden !== hide) {
-      sidebar.hidden = hide;
-      if (hide) expand(false);
-    }
     const threshold = Math.max(80, innerHeight * .2);
     let active = items[0];
     for (const item of items) {
