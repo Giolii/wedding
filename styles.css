@@ -137,7 +137,7 @@ nav a { padding: .35rem 0; font-size: .9rem; }
 .hero {
   position: relative;
   isolation: isolate;
-  max-width: 86rem;
+  max-width: clamp(50rem, 130svh, 65rem);
   width: 92%;
   margin-inline: auto;
   padding: clamp(.6rem, 2vw, 1.25rem);
@@ -168,8 +168,8 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   display: grid;
   justify-items: center;
   align-content: end;
-  min-height: clamp(36rem, 51vw, 48rem);
-  padding: 1rem 1rem 2.4rem;
+  min-height: clamp(26rem, 60svh, 34rem);
+  padding: 1rem 1rem 1.4rem;
   border: 1px solid rgb(255 250 236 / 55%);
   text-shadow: 0 2px 8px #162116aa;
 }
@@ -195,7 +195,7 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   cursor: pointer;
 }
 @media (max-width: 52rem) {
-  .hero-card { min-height: 39rem; padding: 1rem .4rem 1.4rem; }
+  .hero-card { min-height: clamp(24rem, 66svh, 36rem); padding: 1rem .4rem 1.4rem; }
   .hero-card h1 { font-size: clamp(2rem, 9vw, 3.4rem); }
   .hero-card h1 span { display: block; }
   .hero-card .hero-date { margin-block: .9rem 1.2rem; }
@@ -214,7 +214,7 @@ nav a { padding: .35rem 0; font-size: .9rem; }
 h1, h2, dt { font-family: var(--serif); font-weight: 400; }
 h1 {
   margin: 0;
-  font-size: clamp(2rem, 5.2vw, 5.2rem);
+  font-size: clamp(2rem, min(5vw, 7svh), 3.6rem);
   line-height: 1.04;
   letter-spacing: -.035em;
   text-wrap: balance;
@@ -227,7 +227,7 @@ h1 span { display: block; }
   font-style: italic;
   letter-spacing: normal;
 }
-.hero-date { margin: 1.4rem 0 2rem; color: var(--green); }
+.hero-date { margin: .8rem 0 1.1rem; color: var(--green); }
 .button {
   display: inline-flex;
   align-items: center;
