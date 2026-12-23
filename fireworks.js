@@ -3,9 +3,9 @@
 
   function celebrate() {
     if (motion.matches || (location.hash && location.hash !== "#welcome")) return;
-    const button = document.querySelector('.hero a[href="#schedule"]').getBoundingClientRect();
-    const x = button.left + button.width / 2;
-    const y = Math.min(button.top, innerHeight);
+    const carousel = document.querySelector(".hero-photos").getBoundingClientRect();
+    const x = carousel.left + carousel.width / 2;
+    const y = Math.min(carousel.bottom, innerHeight);
     if (y < 140) return;
 
     const canvas = document.createElement("canvas");

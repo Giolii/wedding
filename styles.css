@@ -183,20 +183,6 @@ nav a { padding: .35rem 0; font-size: .9rem; }
 .hero-photos img[src*="paris."] { --focus: 84%; }
 .hero-photos img[src*="skates."] { --focus: 53%; }
 .hero-photos img[src*="sequoia."] { --focus: 95%; }
-.hero-card {
-  display: flex;
-  justify-content: center;
-  position: relative;
-  margin-top: -1rem;
-}
-.hero-card .button {
-  background: var(--paper);
-  color: var(--green);
-  border: 1px solid var(--line);
-  white-space: nowrap;
-  padding-inline: .85rem;
-}
-.hero-card .button:hover { background: var(--wash); }
 .photo-toggle {
   position: absolute;
   top: .7rem;
