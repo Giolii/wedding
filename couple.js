@@ -87,6 +87,7 @@
   const relative = (role, x, size, suit, hair) => {
     const child = role === "nephew";
     const sister = role.endsWith("sister");
+    const brideSister = role === "bride-sister";
     const bun = role === "updo-sister";
     const fullBeard = role === "brother-in-law";
     return `
@@ -109,10 +110,10 @@
           <path fill="#fffaf4" d="M44 82L71 129L81 82Z"/>
           <path fill="${child ? "#a83842" : "#242737"}" d="M69 93L55 87V101L69 96L82 101V87Z"/>`}
         <g transform="${child ? "translate(-18 -32) scale(1.32)" : ""}">
-          <path fill="url(#skin)" d="M25 47Q20 10 63 11Q101 10 101 54L106 61L101 64Q98 92 62 87Q28 84 25 47Z"/>
+          <path fill="url(#skin)" d="M25 47Q20 10 63 11Q101 10 101 54${brideSister ? "Q102 59 101 64" : "L106 61L101 64"}Q98 92 62 87Q28 84 25 47Z"/>
           <path fill="${hair}" d="${sister ?
             (bun ? "M29 63Q2 26 41 10Q76-5 101 37Q79 32 72 21Q58 41 36 47Z" :
-            "M25 112C8 74 6 18 44 10Q87-5 104 41Q84 37 75 20Q58 43 41 45L44 107L32 96Z") :
+            `M25 112C8 74 6 18 44 10Q87-5 ${brideSister ? "100 39" : "104 41"}Q84 37 75 20Q58 43 41 45L44 107L32 96Z`) :
             child ? "M28 63Q10 49 24 23Q33 4 54 9Q85-5 102 26L98 43L85 24Q89 36 76 42L74 26Q65 39 41 41Z" :
             fullBeard ? "M28 55Q12 26 39 18Q72-8 105 12Q104 35 68 28L45 33L38 55Z" :
             "M29 57Q10 20 49 9Q81 2 102 30L50 27L39 54Z"}"/>
