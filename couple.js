@@ -120,7 +120,10 @@
           ${sister ? `<circle cx="41" cy="66" r="5" fill="#ffe7b1"/>` : child ? "" : `
             <path fill="${hair}" opacity="${fullBeard ? 1 : .78}" d="M34 45Q46 76 63 66Q80 56 99 68L102 61Q103 93 66 90Q32 86 34 45Z"/>
             <path stroke="${hair}" stroke-width="5" d="M52 42L69 40M84 40L96 42"/>`}
-          ${child ? `<g fill="#33241e"><circle cx="60" cy="53" r="5"/><circle cx="91" cy="53" r="5"/></g>` :
+          ${child ? `<g fill="#42af68" stroke="#174a32">
+            <circle cx="60" cy="53" r="6"/><circle cx="91" cy="53" r="6"/>
+            <g fill="#112d21" stroke="none"><circle cx="60" cy="53" r="2.5"/><circle cx="91" cy="53" r="2.5"/></g>
+          </g>` :
             `<path stroke-width="4" d="M55 54Q62 46 69 54M85 53Q91 46 96 53"/>`}
           <ellipse cx="55" cy="63" rx="8" ry="4" fill="#ed8b75" stroke="none"/>
           <path fill="white" d="M66 67Q80 71 93 66Q82 86 66 67Z"/>
@@ -155,8 +158,8 @@
             <g class="parents bride-parents" data-edge="212">${parent(false, true)}${parent(true, true)}</g>
             ${relative("brother", 214, .9, "#262936", "#322521")}
             ${relative("brother-in-law", 322, .91, "#50435d", "#603d30")}
-            ${relative("bride-sister", 437, .84, "#384e79", "#352321")}
-            ${relative("nephew", 550, .5, "#7596bc", "#402a22")}
+            ${relative("nephew", 449, .5, "#7596bc", "#402a22")}
+            ${relative("bride-sister", 509, .84, "#384e79", "#352321")}
           </g>
         </g>
       </g>
