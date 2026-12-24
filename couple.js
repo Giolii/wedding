@@ -1,7 +1,5 @@
 (() => {
-  const rail = document.createElement("div");
-  rail.className = "couple-rail";
-  rail.setAttribute("aria-hidden", "true");
+  const rail = document.querySelector(".couple-rail");
 
   // Draw both profiles in the same coordinates, then mirror the bride.
   const face = (bride) => `
@@ -29,7 +27,7 @@
     </g>`).join("");
 
   rail.innerHTML = `
-    <svg viewBox="0 0 220 208" fill="none" stroke="#493534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 -58 220 286" fill="none" stroke="#493534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <defs>
         <linearGradient id="skin" x2=".8" y2="1">
           <stop stop-color="#ffdab1"/><stop offset="1" stop-color="#efa47e"/>
@@ -115,7 +113,7 @@
         <path stroke="#c28b44" d="M86 12L80 8M86 22L79 24M134 12L140 8M134 22L141 24"/>
       </g>
     </svg>`;
-  document.body.append(rail);
+  const stage = rail.querySelector("svg");
 
   const groom = rail.querySelector(".groom");
   const bride = rail.querySelector(".bride");
@@ -168,12 +166,11 @@
     const range = document.documentElement.scrollHeight - innerHeight;
     const progress = range > 0 ? clamp(scrollY / range) : 0;
     const remaining = 1 - clamp(progress / .955);
-    const travel = Math.max(0, rail.clientHeight * 110 / rail.clientWidth - 104);
+    // Convert the carpet width to illustration units, leaving room at each end.
+    const travel = Math.max(0, rail.clientWidth * 110 / stage.getBoundingClientRect().width - 132);
     const offset = remaining * travel;
-    // Separate their paths before their silhouettes reach the same height.
-    const center = 44 * clamp((offset - 85) / 120) - 6 * clamp(offset / 22);
-    groom.setAttribute("transform", `translate(${center} ${-offset})`);
-    bride.setAttribute("transform", `translate(${-center} ${offset})`);
+    groom.setAttribute("transform", `translate(${-offset} 0)`);
+    bride.setAttribute("transform", `translate(${offset} 0)`);
     const stride = scrollY * 2 * Math.PI / 480;
     const amount = clamp(scrollY / 65) * clamp((.94 - progress) / .07);
     walkGroom(stride, amount);
@@ -182,7 +179,7 @@
     for (const head of heads) head.setAttribute("transform", `translate(${lean * 4} 0)`);
     rail.classList.toggle("kissing", lean > .65);
     const reveal = clamp((progress - .98) / .02);
-    heart.setAttribute("transform", `translate(110 -8) scale(${reveal * (rail.clientWidth < 100 ? 1.6 : 1)}) translate(-110 -35)`);
+    heart.setAttribute("transform", `translate(110 -8) scale(${reveal * 1.35}) translate(-110 -35)`);
   }
   function update() {
     if (!frame) frame = requestAnimationFrame(render);

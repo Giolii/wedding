@@ -23,6 +23,7 @@
   });
 
   // Reuse the translated links so the sidebar and header always match.
+  const carpet = document.querySelector(".couple-rail");
   const header = document.querySelector(".site-header");
   const sidebar = document.createElement("div");
   sidebar.className = "section-index";
@@ -66,12 +67,13 @@
 
   let current;
   function trackSection() {
-    const hide = header.getBoundingClientRect().bottom > 0;
+    const barHeight = carpet.offsetHeight;
+    const hide = header.getBoundingClientRect().bottom > barHeight;
     if (sidebar.hidden !== hide) {
       sidebar.hidden = hide;
       if (hide) expand(false);
     }
-    const threshold = Math.max(80, innerHeight * .2);
+    const threshold = Math.max(barHeight + 80, innerHeight * .2);
     let active = items[0];
     for (const item of items) {
       if (item.section.getBoundingClientRect().top <= threshold) active = item;
