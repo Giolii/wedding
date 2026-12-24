@@ -42,7 +42,7 @@
     const glasses = mother !== brideSide;
     const suit = blonde ? "#183d40" : mother ? "#435880" : brideSide ? "#374160" : "#202e4a";
     return `
-      <g transform="translate(${mother ? 102 : brideSide ? -17 : 0} ${mother ? 33 : 19}) scale(${mother ? .82 : .895})">
+      <g transform="translate(${mother ? 94 : brideSide ? -6 : 0} ${mother ? 33 : 19}) scale(${mother ? .82 : .895})">
         <ellipse cx="58" cy="191" rx="42" ry="5" fill="#556048" opacity=".14" stroke="none"/>
         <path fill="#262330" d="M34 170H52L62 186Q64 192 32 189ZM67 170H82L96 185Q98 191 66 189Z"/>
         ${mother ? `
@@ -157,19 +157,19 @@
       <g class="families">
         <g class="family">
           <g class="parents" data-edge="212">${parent(false)}${parent(true)}</g>
-          ${relative("auburn-sister", 220, .82, "#673848", "#89492f")}
-          ${relative("tie-brother-in-law", 330, .9, "#14282b", "#211f20")}
-          ${relative("updo-sister", 448, .87, "#064250", "#261e1d")}
-          ${relative("niece", 575, .49, "#fffdf3", "#68473b")}
-          ${relative("groom-brother-in-law", 632, .91, "#102523", "#484747")}
+          ${relative("auburn-sister", 215, .82, "#673848", "#89492f")}
+          ${relative("tie-brother-in-law", 309, .9, "#14282b", "#211f20")}
+          ${relative("updo-sister", 432, .87, "#064250", "#261e1d")}
+          ${relative("groom-brother-in-law", 585, .91, "#102523", "#484747")}
+          ${relative("niece", 536, .49, "#fffdf3", "#68473b")}
         </g>
         <g transform="translate(220 0) scale(-1 1)">
           <g class="family">
             <g class="parents bride-parents" data-edge="212">${parent(false, true)}${parent(true, true)}</g>
             ${relative("brother", 214, .9, "#262936", "#322521")}
             ${relative("brother-in-law", 322, .91, "#50435d", "#603d30")}
-            ${relative("nephew", 449, .5, "#7596bc", "#402a22")}
-            ${relative("bride-sister", 509, .84, "#384e79", "#352321")}
+            ${relative("bride-sister", 470, .84, "#384e79", "#352321")}
+            ${relative("nephew", 419, .5, "#7596bc", "#402a22")}
           </g>
         </g>
       </g>
@@ -376,7 +376,7 @@
       family.setAttribute("transform", `translate(${-travel + 6} ${190 * (1 - scale)}) scale(${scale})`);
     }
     for (const guest of guests) {
-      const reveal = ease((cleared - Number(guest.dataset.edge) * scale) / 48);
+      const reveal = ease((cleared - Number(guest.dataset.edge) * scale - 24) / 32);
       guest.setAttribute("opacity", reveal);
     }
     if (cleared > 212 * scale) {
