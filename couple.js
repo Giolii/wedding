@@ -132,6 +132,7 @@
           <path stroke="${role === "nephew" ? "#284e39" : "#493534"}" stroke-width="4"
                 d="${child ? "M55 53Q60 47 65 53M85 53Q90 47 95 53" : "M55 54Q62 46 69 54M85 53Q91 46 96 53"}"/>
           <ellipse cx="55" cy="63" rx="8" ry="4" fill="#ed8b75" stroke="none"/>
+          ${role === "brother" ? '<circle cx="62" cy="65" r="2.6" fill="#502e25" stroke="none"/>' : ""}
           <path fill="white" d="M66 67Q80 71 93 66Q82 86 66 67Z"/>
         </g>
         <path stroke-width="15" stroke="${suit}" d="M34 103L43 125"/>
