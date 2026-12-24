@@ -107,7 +107,10 @@
           <path stroke="#eac891" stroke-width="4" d="M32 130H87M43 85Q59 111 79 85"/>
           <use href="#blossom" transform="translate(61 98) scale(.68)"/>` : `
           <path fill="#fffaf4" d="M44 82L71 129L81 82Z"/>
-          <path fill="${child ? "#a83842" : "#242737"}" d="M69 93L55 87V101L69 96L82 101V87Z"/>`}
+          ${role === "tie-brother-in-law" ? `
+            <path fill="#10262f" d="M57 89H78L72 98L75 114L71 126L62 109L66 98Z"/>
+            <use href="#blossom" transform="translate(40 96) scale(.85)"/>` : `
+          <path fill="${child ? "#a83842" : "#242737"}" d="M69 93L55 87V101L69 96L82 101V87Z"/>`}`}
         <g transform="${child ? "translate(-18 -32) scale(1.32)" : ""}">
           ${niece ? `<path fill="${hair}" d="M48 18Q32-14 11 2Q-2 12 5 44Q10 22 38 26Z"/><use href="#blossom" transform="translate(40 12) scale(1.4)"/>` : ""}
           <path fill="url(#skin)" d="M25 47Q20 10 63 11Q101 10 101 54Q102 59 101 64Q98 92 62 87Q28 84 25 47Z"/>
@@ -117,6 +120,9 @@
             child ? "M28 63Q10 49 24 23Q33 4 54 9Q85-5 102 26L98 43L85 24Q89 36 76 42L74 26Q65 39 41 41Z" :
             fullBeard ? "M28 55Q12 26 39 18Q72-8 105 12Q104 35 68 28L45 33L38 55Z" :
             "M29 57Q10 20 49 9Q81 2 102 30L50 27L39 54Z"}"/>
+          ${role === "groom-brother-in-law" ? `
+            <path stroke="#a9aaab" stroke-width="4" d="M29 44L32 34M36 38L39 30M49 17L54 14M63 16L68 14"/>
+            <path fill="#66524a" d="M66 65Q78 56 93 65L81 63Z"/>` : ""}
           <path stroke="#fff" opacity=".22" stroke-width="4" d="M31 31Q39 18 57 16"/>
           ${dress ? `<circle cx="41" cy="66" r="5" fill="#ffe7b1"/>` : child ? "" : `
             ${fullBeard ?
@@ -151,9 +157,10 @@
         <g class="family">
           <g class="parents" data-edge="212">${parent(false)}${parent(true)}</g>
           ${relative("auburn-sister", 220, .82, "#673848", "#89492f")}
-          ${relative("updo-sister", 334, .87, "#353346", "#38262a")}
-          ${relative("niece", 461, .49, "#e9a2ac", "#68473b")}
-          ${relative("groom-brother-in-law", 518, .89, "#293c58", "#302727")}
+          ${relative("tie-brother-in-law", 330, .9, "#14282b", "#211f20")}
+          ${relative("updo-sister", 448, .87, "#064250", "#261e1d")}
+          ${relative("niece", 575, .49, "#fffdf3", "#68473b")}
+          ${relative("groom-brother-in-law", 632, .91, "#102523", "#484747")}
         </g>
         <g transform="translate(220 0) scale(-1 1)">
           <g class="family">
@@ -362,7 +369,7 @@
     const offset = (travel - 14) * (1 - clamp(progress / .85))
       + 14 * (1 - ease((progress - .94) / .035));
     // Keep space for the veil and the kiss on narrow screens.
-    const scale = Math.min(1, Math.max(0, (travel - 65) / 638));
+    const scale = Math.min(1, Math.max(0, (travel - 65) / 754));
     const cleared = travel - offset;
     for (const family of families) {
       family.setAttribute("transform", `translate(${-travel + 6} ${190 * (1 - scale)}) scale(${scale})`);
