@@ -87,6 +87,7 @@
     const niece = role === "niece";
     const child = niece || role === "nephew";
     const dress = niece || role.endsWith("sister");
+    const ponytail = role === "ponytail-sister";
     const bun = niece || role === "updo-sister";
     const fullBeard = role === "brother-in-law";
     return `
@@ -97,7 +98,10 @@
         ${dress ? `
           <path fill="${suit}" d="M38 118Q27 151 18 181Q57 191 100 181L78 118Z"/>
           <path stroke="#fff" opacity=".25" d="M48 138L38 178M66 140L74 179"/>
-          ${niece ? "" : bun ? `<circle fill="${hair}" cx="21" cy="28" r="20"/>` :
+          ${niece ? "" : ponytail ? `
+            <path fill="${hair}" d="M32 29C-7 17 10 79 0 112Q25 107 22 63Q21 46 34 42Z"/>
+            <path stroke="#ad7955" stroke-width="3" d="M20 37Q12 45 13 73L10 94"/>
+            <path stroke="#241f22" stroke-width="7" d="M24 27L21 44"/>` : bun ? `<circle fill="${hair}" cx="21" cy="28" r="20"/>` :
             `<path fill="${hair}" d="M21 35Q18 70 8 121Q30 133 55 115L87 76L79 26Z"/>`}` :
           `<path fill="${child ? "#354363" : suit}" d="M32 129H85L89 181H66L58 144L53 181H30Z"/>`}
         <path stroke-width="14" stroke="${suit}" d="M76 101L92 137"/>
@@ -115,11 +119,12 @@
           ${niece ? `<path fill="${hair}" d="M48 18Q32-14 11 2Q-2 12 5 44Q10 22 38 26Z"/><use href="#blossom" transform="translate(40 12) scale(1.4)"/>` : ""}
           <path fill="url(#skin)" d="M25 47Q20 10 63 11Q101 10 101 54Q102 59 101 64Q98 92 62 87Q28 84 25 47Z"/>
           <path fill="${hair}" d="${dress ?
-            (bun ? "M29 63Q2 26 41 10Q76-5 101 37Q79 32 72 21Q58 41 36 47Z" :
+            (ponytail ? "M31 64C2 28 42-9 83 15Q95 20 100 34Q78 15 66 34Q56 48 43 50L39 61Z" : bun ? "M29 63Q2 26 41 10Q76-5 101 37Q79 32 72 21Q58 41 36 47Z" :
             `M25 112C8 74 6 18 44 10Q87-5 100 39Q84 37 75 20Q58 43 41 45L44 107L32 96Z`) :
             child ? "M28 63Q10 49 24 23Q33 4 54 9Q85-5 102 26L98 43L85 24Q89 36 76 42L74 26Q65 39 41 41Z" :
             fullBeard ? "M28 55Q12 26 39 18Q72-8 105 12Q104 35 68 28L45 33L38 55Z" :
             "M29 57Q10 20 49 9Q81 2 102 30L50 27L39 54Z"}"/>
+          ${ponytail ? `<path stroke="#b4825d" stroke-width="3" d="M28 34Q47 9 77 16M29 41Q45 37 65 23M32 49L49 42"/>` : ""}
           ${role === "groom-brother-in-law" ? `
             <path stroke="#a9aaab" stroke-width="4" d="M29 44L32 34M36 38L39 30M49 17L54 14M63 16L68 14"/>
             <path fill="#66524a" d="M66 65Q78 56 93 65L81 63Z"/>` : ""}
@@ -157,7 +162,7 @@
       <g class="families">
         <g class="family">
           <g class="parents" data-edge="212">${parent(false)}${parent(true)}</g>
-          ${relative("auburn-sister", 215, .82, "#673848", "#89492f")}
+          ${relative("ponytail-sister", 215, .82, "#673848", "#412e29")}
           ${relative("tie-brother-in-law", 309, .9, "#14282b", "#211f20")}
           ${relative("updo-sister", 432, .87, "#064250", "#261e1d")}
           ${relative("groom-brother-in-law", 585, .91, "#102523", "#484747")}
