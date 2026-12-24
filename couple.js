@@ -66,8 +66,8 @@
           <path fill="#aa8060" d="M26 69Q0 33 34 13Q78-9 101 34Q88 33 73 21Q60 43 37 45Z"/>
           <path stroke="#e8cb99" stroke-width="5" d="M23 42Q29 15 68 13"/>
           <circle cx="33" cy="67" r="5" fill="#fff7e4"/>` : `
-          ${brideSide ? `<path fill="#c5c5c2" stroke="#989492" d="M33 60Q12 36 41 18Q33 27 44 38L37 55Z"/>` :
-            `<path fill="#d2d3cf" stroke="#878583" d="M32 64Q7 33 39 14Q63-1 87 18Q44 8 43 43L37 56Z"/>`}
+          <path fill="${brideSide ? "#222225" : "#d2d3cf"}" stroke="${brideSide ? "#343438" : "#878583"}" d="M33 60Q12 36 41 18Q33 27 44 38L37 55Z"/>
+          ${brideSide ? `<path stroke="#a5a5a8" stroke-width="3" d="M34 26Q24 38 33 52M34 33Q33 38 38 43"/>` : ""}
           <path stroke="#797270" stroke-width="4" d="M50 42L66 39M85 39L96 41"/>`}
         ${glasses ? `
           <g stroke="${brideSide ? "#202537" : "#584a4a"}" stroke-width="${brideSide ? 5 : 3}" fill="#ffffff44">
