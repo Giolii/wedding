@@ -42,7 +42,7 @@
     const glasses = mother !== brideSide;
     const suit = blonde ? "#183d40" : mother ? "#435880" : brideSide ? "#374160" : "#202e4a";
     return `
-      <g transform="translate(${mother ? 94 : brideSide ? -6 : 0} ${mother ? 33 : 19}) scale(${mother ? .82 : .895})">
+      <g transform="translate(${mother ? 81 : 0} ${mother ? 33 : 19}) scale(${mother ? .82 : .895})">
         <ellipse cx="58" cy="191" rx="42" ry="5" fill="#556048" opacity=".14" stroke="none"/>
         <path fill="#262330" d="M34 170H52L62 186Q64 192 32 189ZM67 170H82L96 185Q98 191 66 189Z"/>
         ${mother ? `
@@ -91,7 +91,7 @@
     const bun = niece || role === "updo-sister";
     const fullBeard = role === "brother-in-law";
     return `
-      <g class="relative ${role}" data-edge="${x + size * 132}"
+      <g class="relative ${role}"
          transform="translate(${x} ${190 * (1 - size)}) scale(${size})">
         <ellipse cx="60" cy="191" rx="43" ry="5" fill="#556048" opacity=".14" stroke="none"/>
         <path fill="#282333" d="M33 171H51L63 187Q52 192 32 189ZM67 171H82L97 187Q85 192 65 189Z"/>
@@ -145,6 +145,9 @@
       </g>`;
   };
 
+  const pairHeart = x => `<path transform="translate(${x} -14)" fill="#c96870" stroke="none"
+    d="M0 11C-25-4-8-17 0-7C8-17 25-4 0 11Z"/>`;
+
   rail.innerHTML = `
     <svg viewBox="0 -58 220 286" fill="none" stroke="#493534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <defs>
@@ -161,20 +164,29 @@
       </defs>
       <g class="families">
         <g class="family">
-          <g class="parents" data-edge="212">${parent(false)}${parent(true)}</g>
-          ${relative("ponytail-sister", 215, .82, "#673848", "#412e29")}
-          ${relative("tie-brother-in-law", 309, .9, "#14282b", "#211f20")}
-          ${relative("updo-sister", 432, .87, "#064250", "#261e1d")}
-          ${relative("groom-brother-in-law", 585, .91, "#102523", "#484747")}
-          ${relative("niece", 536, .49, "#fffdf3", "#68473b")}
+          <g class="parents" data-edge="200">${pairHeart(94)}${parent(false)}${parent(true)}</g>
+          <g data-edge="465">
+            ${pairHeart(353)}
+            ${relative("ponytail-sister", 263, .82, "#673848", "#412e29")}
+            ${relative("tie-brother-in-law", 344, .9, "#14282b", "#211f20")}
+          </g>
+          <g data-edge="776">
+            ${pairHeart(636)}
+            ${relative("updo-sister", 510, .87, "#064250", "#261e1d")}
+            ${relative("groom-brother-in-law", 654, .91, "#102523", "#484747")}
+            ${relative("niece", 601, .49, "#fffdf3", "#68473b")}
+          </g>
         </g>
         <g transform="translate(220 0) scale(-1 1)">
           <g class="family">
-            <g class="parents bride-parents" data-edge="212">${parent(false, true)}${parent(true, true)}</g>
-            ${relative("brother", 214, .9, "#262936", "#322521")}
-            ${relative("brother-in-law", 322, .91, "#50435d", "#603d30")}
-            ${relative("bride-sister", 470, .84, "#384e79", "#352321")}
-            ${relative("nephew", 419, .5, "#7596bc", "#402a22")}
+            <g class="parents bride-parents" data-edge="200">${pairHeart(94)}${parent(false, true)}${parent(true, true)}</g>
+            <g data-edge="373">${relative("brother", 253, .9, "#262936", "#322521")}</g>
+            <g data-edge="666">
+              ${pairHeart(531)}
+              ${relative("brother-in-law", 408, .91, "#50435d", "#603d30")}
+              ${relative("bride-sister", 554, .84, "#384e79", "#352321")}
+              ${relative("nephew", 499, .5, "#7596bc", "#402a22")}
+            </g>
           </g>
         </g>
       </g>
@@ -375,7 +387,7 @@
     const offset = (travel - 14) * (1 - clamp(progress / .85))
       + 14 * (1 - ease((progress - .94) / .035));
     // Keep space for the veil and the kiss on narrow screens.
-    const scale = Math.min(1, Math.max(0, (travel - 65) / 754));
+    const scale = Math.min(1, Math.max(0, (travel - 65) / 778));
     const cleared = travel - offset;
     for (const family of families) {
       family.setAttribute("transform", `translate(${-travel + 6} ${190 * (1 - scale)}) scale(${scale})`);
