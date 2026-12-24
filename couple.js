@@ -99,12 +99,25 @@
             <path fill="#412c2a" d="M42 51Q22 54 43 70Q49 86 32 94Q38 85 27 68C8 32 42 2 74 16Q103 15 104 47Q89 43 78 26Q75 43 52 48L48 59Z"/>
             <path stroke="#805344" stroke-width="3" d="M34 41Q44 21 67 23M54 40Q63 39 70 31M84 23Q89 32 96 35"/>
             <path fill="#fff" stroke="#b18b56" d="M44 65Q37 76 44 76Q51 76 44 65Z"/>
+            <g class="blusher" stroke="#a5b4ad">
+              <path fill="#fff" fill-opacity=".55"/>
+              <path stroke="#fff" stroke-width="3" opacity=".8"/>
+              <path stroke="#fff" stroke-width="4" stroke-dasharray="1 7"/>
+            </g>
             <path fill="#708765" stroke="none" d="M30 43Q10 41 14 28L25 34L21 20L33 29L47 13L42 30Z"/>
             <use href="#blossom" transform="translate(27 41) scale(.8)"/>
             <use href="#blossom" transform="translate(33 30)"/>
             <use href="#blossom" transform="translate(45 24) scale(.65)"/>
           </g>
           </g>
+        </g>
+      </g>
+      <g class="lifting-arm" visibility="hidden">
+        <path stroke-width="16"/>
+        <path stroke="#292e36" stroke-width="12"/>
+        <g class="hand">
+          <path fill="#fff" d="M-12-6H-6V6H-12Z"/>
+          <path fill="#f5bc94" d="M-6-5Q-1-12 1-6Q9-6 6 1Q5 6-6 5Z"/>
         </g>
       </g>
       <g class="kiss-heart" fill="#ce5b64" stroke="#a73f50">
@@ -120,6 +133,55 @@
   const heads = rail.querySelectorAll(".head");
   const heart = rail.querySelector(".kiss-heart");
   const clamp = n => Math.min(1, Math.max(0, n));
+  const blusher = bride.querySelector(".blusher");
+  const [tulle, fold, lace] = blusher.children;
+  const arm = rail.querySelector(".lifting-arm");
+  const hand = arm.querySelector(".hand");
+  const normalArm = groom.querySelector(".front-arm");
+  const ease = n => {
+    const t = clamp(n);
+    return t * t * (3 - 2 * t);
+  };
+
+  // In the bride’s mirrored coordinates, the hem rises to his hand,
+  // then floats over the crown and settles against the long veil.
+  const poses = [
+    [106, -14, 115, 50, 120, 99, 81, 109, 51, 91],
+    [102, -10, 109, 24, 114, 54, 87, 68, 53, 63],
+    [63, 10, 89, -2, 90, -28, 39, -43, 15, -8],
+    [44, 2, 17, 27, 8, 100, 25, 109, 43, 93]
+  ];
+  function liftVeil(progress, offset) {
+    const reach = ease((progress - .85) / .025);
+    const lift = ease((progress - .875) / .035);
+    const release = ease((progress - .91) / .025);
+    const settle = ease((progress - .935) / .025);
+    const phase = lift + release + settle;
+    const index = Math.min(2, Math.floor(phase));
+    const [a,b,c,d,x,y,h,k,u,v] = poses[index].map((n,i) =>
+      n + (poses[index+1][i] - n) * (phase - index));
+    const hem = `M${x} ${y} Q${h} ${k} ${u} ${v}`;
+    tulle.setAttribute("d", `${hem} L36 24 C${a} ${b} ${c} ${d} ${x} ${y}Z`);
+    fold.setAttribute("d", `M41 23 Q${a} ${b} ${h} ${k-5}`);
+    lace.setAttribute("d", hem);
+
+    const active = reach > 0 && release < 1;
+    normalArm.setAttribute("visibility", active ? "hidden" : "visible");
+    arm.setAttribute("visibility", active ? "visible" : "hidden");
+    if (!active) return;
+    // Track the hem through contact, then let go and lower his arm.
+    const amount = reach * (1 - release);
+    const wristX = 109 + (19 + 6 * lift) * amount;
+    const wristY = 125 - (26 + 45 * lift) * amount;
+    const elbowX = 80 + (16 + 21 * lift) * amount;
+    const elbowY = 124 - (5 + 21 * lift) * amount;
+    for (const sleeve of arm.querySelectorAll(":scope > path")) {
+      sleeve.setAttribute("d", `M79 105 Q${elbowX} ${elbowY} ${wristX} ${wristY}`);
+    }
+    arm.setAttribute("transform", `translate(${-offset} 0)`);
+    hand.setAttribute("transform", `translate(${wristX} ${wristY}) rotate(${-66 * amount})`);
+  }
+
   // The same scroll position always produces the same pose in either direction.
   function walker(person) {
     const torso = person.querySelector(".torso");
@@ -165,17 +227,20 @@
     if (!rail.offsetWidth) return;
     const range = document.documentElement.scrollHeight - innerHeight;
     const progress = range > 0 ? clamp(scrollY / range) : 0;
-    const remaining = 1 - clamp(progress / .955);
+
     // Convert the carpet width to illustration units, leaving room at each end.
     const travel = Math.max(0, rail.clientWidth * 110 / stage.getBoundingClientRect().width - 132);
-    const offset = remaining * travel;
+    // Pause within arm’s reach before closing the last gap for the kiss.
+    const offset = (travel - 14) * (1 - clamp(progress / .85))
+      + 14 * (1 - ease((progress - .94) / .035));
+    liftVeil(progress, offset);
     groom.setAttribute("transform", `translate(${-offset} 0)`);
     bride.setAttribute("transform", `translate(${offset} 0)`);
     const stride = scrollY * 2 * Math.PI / 480;
-    const amount = clamp(scrollY / 65) * clamp((.94 - progress) / .07);
+    const amount = clamp(scrollY / 65) * clamp((.85 - progress) / .04);
     walkGroom(stride, amount);
     walkBride(stride + Math.PI, amount);
-    const lean = clamp((progress - .945) / .045);
+    const lean = ease((progress - .97) / .02);
     for (const head of heads) head.setAttribute("transform", `translate(${lean * 4} 0)`);
     rail.classList.toggle("kissing", lean > .65);
     const reveal = clamp((progress - .98) / .02);
