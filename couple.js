@@ -67,8 +67,7 @@
           <path fill="#aa8060" d="M26 69Q0 33 34 13Q78-9 101 34Q88 33 73 21Q60 43 37 45Z"/>
           <path stroke="#e8cb99" stroke-width="5" d="M23 42Q29 15 68 13"/>
           <circle cx="33" cy="67" r="5" fill="#fff7e4"/>` : `
-          <path fill="${brideSide ? "#222225" : "#d2d3cf"}" stroke="${brideSide ? "#343438" : "#878583"}" d="M33 60Q12 36 41 18Q33 27 44 38L37 55Z"/>
-          ${brideSide ? `<path stroke="#a5a5a8" stroke-width="3" d="M34 26Q24 38 33 52M34 33Q33 38 38 43"/>` : ""}
+          <path fill="${brideSide ? "#111113" : "#d2d3cf"}" stroke="${brideSide ? "#111113" : "#878583"}" d="M33 60Q12 36 41 18Q33 27 44 38L37 55Z"/>
           <path stroke="#797270" stroke-width="4" d="M50 42L66 39M85 39L96 41"/>`}
         ${glasses ? `
           <g stroke="${brideSide ? "#202537" : "#584a4a"}" stroke-width="${brideSide ? 5 : 3}" fill="#ffffff44">
@@ -118,13 +117,12 @@
             "M29 57Q10 20 49 9Q81 2 102 30L50 27L39 54Z"}"/>
           <path stroke="#fff" opacity=".22" stroke-width="4" d="M31 31Q39 18 57 16"/>
           ${sister ? `<circle cx="41" cy="66" r="5" fill="#ffe7b1"/>` : child ? "" : `
-            <path fill="${hair}" opacity="${fullBeard ? 1 : .78}" d="M34 45Q46 76 63 66Q80 56 99 68L102 61Q103 93 66 90Q32 86 34 45Z"/>
+            ${fullBeard ?
+              `<path fill="${hair}" d="M34 45Q46 76 63 66Q80 56 99 68L102 61Q103 93 66 90Q32 86 34 45Z"/>` :
+              `<path fill="${hair}" opacity=".32" d="M36 57Q46 81 69 82Q90 86 100 70Q95 92 63 87Q39 82 36 57Z"/>`}
             <path stroke="${hair}" stroke-width="5" d="M52 42L69 40M84 40L96 42"/>`}
-          ${child ? `<g fill="#42af68" stroke="#174a32">
-            <circle cx="60" cy="53" r="6"/><circle cx="91" cy="53" r="6"/>
-            <g fill="#112d21" stroke="none"><circle cx="60" cy="53" r="2.5"/><circle cx="91" cy="53" r="2.5"/></g>
-          </g>` :
-            `<path stroke-width="4" d="M55 54Q62 46 69 54M85 53Q91 46 96 53"/>`}
+          <path stroke="${child ? "#284e39" : "#493534"}" stroke-width="4"
+                d="${child ? "M55 53Q60 47 65 53M85 53Q90 47 95 53" : "M55 54Q62 46 69 54M85 53Q91 46 96 53"}"/>
           <ellipse cx="55" cy="63" rx="8" ry="4" fill="#ed8b75" stroke="none"/>
           <path fill="white" d="M66 67Q80 71 93 66Q82 86 66 67Z"/>
         </g>
