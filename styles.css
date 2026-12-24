@@ -51,7 +51,10 @@ section[id] { scroll-margin-top: 1.5rem; }
 nav { display: flex; flex-wrap: wrap; gap: .35rem clamp(.8rem, 3vw, 2rem); }
 nav a { padding: .35rem 0; font-size: .9rem; }
 #sections {
-  flex: 1;
+  order: 1;
+  flex: 0 0 100%;
+  border-top: 1px solid var(--line);
+  padding-top: .6rem;
   flex-wrap: nowrap;
   justify-content: space-between;
   gap: .75rem;
@@ -60,7 +63,7 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   display: inline-flex;
   align-items: center;
   gap: .35rem;
-  font-size: clamp(.81rem, .98vw, .91rem);
+  font-size: .9rem;
   line-height: 1.25;
   text-wrap: balance;
   min-height: 2.75rem;
@@ -83,14 +86,9 @@ nav a { padding: .35rem 0; font-size: .9rem; }
 .menu-toggle[aria-expanded="true"]::before { content: "×"; }
 @media (max-width: 78rem) {
   #sections {
-    order: 1;
-    flex: 0 0 100%;
     flex-direction: column;
     gap: .25rem;
-    border-top: 1px solid var(--line);
-    padding-top: .6rem;
   }
-  #sections a { font-size: .9rem; }
   .menu-toggle { margin-left: auto; }
 }
 @media (max-width: 38rem) {
