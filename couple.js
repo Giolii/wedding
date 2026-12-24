@@ -84,44 +84,46 @@
   };
 
   const relative = (role, x, size, suit, hair) => {
-    const child = role === "nephew";
-    const sister = role.endsWith("sister");
-    const bun = role === "updo-sister";
+    const niece = role === "niece";
+    const child = niece || role === "nephew";
+    const dress = niece || role.endsWith("sister");
+    const bun = niece || role === "updo-sister";
     const fullBeard = role === "brother-in-law";
     return `
       <g class="relative ${role}" data-edge="${x + size * 132}"
          transform="translate(${x} ${190 * (1 - size)}) scale(${size})">
         <ellipse cx="60" cy="191" rx="43" ry="5" fill="#556048" opacity=".14" stroke="none"/>
         <path fill="#282333" d="M33 171H51L63 187Q52 192 32 189ZM67 171H82L97 187Q85 192 65 189Z"/>
-        ${sister ? `
+        ${dress ? `
           <path fill="${suit}" d="M38 118Q27 151 18 181Q57 191 100 181L78 118Z"/>
           <path stroke="#fff" opacity=".25" d="M48 138L38 178M66 140L74 179"/>
-          ${bun ? `<circle fill="${hair}" cx="21" cy="28" r="20"/>` :
+          ${niece ? "" : bun ? `<circle fill="${hair}" cx="21" cy="28" r="20"/>` :
             `<path fill="${hair}" d="M21 35Q18 70 8 121Q30 133 55 115L87 76L79 26Z"/>`}` :
           `<path fill="${child ? "#354363" : suit}" d="M32 129H85L89 181H66L58 144L53 181H30Z"/>`}
         <path stroke-width="14" stroke="${suit}" d="M76 101L92 137"/>
         ${clappingArm(suit, false)}
         <path fill="${suit}" d="M44 80Q20 86 29 126L31 139H90L86 100Q85 85 72 80Z"/>
-        ${sister ? `
+        ${dress ? `
           <path stroke="#eac891" stroke-width="4" d="M32 130H87M43 85Q59 111 79 85"/>
           <use href="#blossom" transform="translate(61 98) scale(.68)"/>` : `
           <path fill="#fffaf4" d="M44 82L71 129L81 82Z"/>
           <path fill="${child ? "#a83842" : "#242737"}" d="M69 93L55 87V101L69 96L82 101V87Z"/>`}
         <g transform="${child ? "translate(-18 -32) scale(1.32)" : ""}">
+          ${niece ? `<path fill="${hair}" d="M48 18Q32-14 11 2Q-2 12 5 44Q10 22 38 26Z"/><use href="#blossom" transform="translate(40 12) scale(1.4)"/>` : ""}
           <path fill="url(#skin)" d="M25 47Q20 10 63 11Q101 10 101 54Q102 59 101 64Q98 92 62 87Q28 84 25 47Z"/>
-          <path fill="${hair}" d="${sister ?
+          <path fill="${hair}" d="${dress ?
             (bun ? "M29 63Q2 26 41 10Q76-5 101 37Q79 32 72 21Q58 41 36 47Z" :
             `M25 112C8 74 6 18 44 10Q87-5 100 39Q84 37 75 20Q58 43 41 45L44 107L32 96Z`) :
             child ? "M28 63Q10 49 24 23Q33 4 54 9Q85-5 102 26L98 43L85 24Q89 36 76 42L74 26Q65 39 41 41Z" :
             fullBeard ? "M28 55Q12 26 39 18Q72-8 105 12Q104 35 68 28L45 33L38 55Z" :
             "M29 57Q10 20 49 9Q81 2 102 30L50 27L39 54Z"}"/>
           <path stroke="#fff" opacity=".22" stroke-width="4" d="M31 31Q39 18 57 16"/>
-          ${sister ? `<circle cx="41" cy="66" r="5" fill="#ffe7b1"/>` : child ? "" : `
+          ${dress ? `<circle cx="41" cy="66" r="5" fill="#ffe7b1"/>` : child ? "" : `
             ${fullBeard ?
               `<path fill="${hair}" d="M34 45Q46 76 63 66Q80 56 99 68L102 61Q103 93 66 90Q32 86 34 45Z"/>` :
               `<path fill="${hair}" opacity=".32" d="M36 57Q46 81 69 82Q90 86 100 70Q95 92 63 87Q39 82 36 57Z"/>`}
             <path stroke="${hair}" stroke-width="5" d="M52 42L69 40M84 40L96 42"/>`}
-          <path stroke="${child ? "#284e39" : "#493534"}" stroke-width="4"
+          <path stroke="${role === "nephew" ? "#284e39" : "#493534"}" stroke-width="4"
                 d="${child ? "M55 53Q60 47 65 53M85 53Q90 47 95 53" : "M55 54Q62 46 69 54M85 53Q91 46 96 53"}"/>
           <ellipse cx="55" cy="63" rx="8" ry="4" fill="#ed8b75" stroke="none"/>
           <path fill="white" d="M66 67Q80 71 93 66Q82 86 66 67Z"/>
@@ -149,7 +151,9 @@
         <g class="family">
           <g class="parents" data-edge="212">${parent(false)}${parent(true)}</g>
           ${relative("auburn-sister", 220, .82, "#673848", "#89492f")}
-          ${relative("updo-sister", 337, .87, "#353346", "#38262a")}
+          ${relative("updo-sister", 334, .87, "#353346", "#38262a")}
+          ${relative("niece", 461, .49, "#e9a2ac", "#68473b")}
+          ${relative("groom-brother-in-law", 518, .89, "#293c58", "#302727")}
         </g>
         <g transform="translate(220 0) scale(-1 1)">
           <g class="family">
@@ -358,7 +362,7 @@
     const offset = (travel - 14) * (1 - clamp(progress / .85))
       + 14 * (1 - ease((progress - .94) / .035));
     // Keep space for the veil and the kiss on narrow screens.
-    const scale = Math.min(1, Math.max(0, (travel - 65) / 620));
+    const scale = Math.min(1, Math.max(0, (travel - 65) / 638));
     const cleared = travel - offset;
     for (const family of families) {
       family.setAttribute("transform", `translate(${-travel + 6} ${190 * (1 - scale)}) scale(${scale})`);
