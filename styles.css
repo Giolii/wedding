@@ -129,10 +129,10 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   position: fixed;
   z-index: 1100;
   left: max(1rem, (100vw - 90rem) / 2);
-  top: 50%;
+  top: calc(50% + var(--carpet-height) / 2);
   transform: translateY(-50%);
   width: 12rem;
-  max-height: 90dvh;
+  max-height: calc(95dvh - var(--carpet-height));
   overflow: auto;
   background: var(--paper);
 }
@@ -165,7 +165,7 @@ nav a { padding: .35rem 0; font-size: .9rem; }
 @media (width < 80rem) {
   section[id] { scroll-margin-top: 4rem; }
   .section-index {
-    inset: 0 0 auto;
+    inset: var(--carpet-height) 0 auto;
     width: auto;
     transform: none;
     border-bottom: 1px solid var(--line);
@@ -461,35 +461,40 @@ details p { padding-top: .4rem; }
   .distances .destination { display: block; }
 }
 
-/* The illustrations live in the opposite margin from the section index. */
+/* The carpet stays above the compact section picker and the map. */
+:root { --carpet-height: clamp(4rem, 12svh, 7rem); }
+html { scroll-padding-top: var(--carpet-height); }
 .couple-rail {
-  position: fixed;
+  position: sticky;
+  top: 0;
+  z-index: 1200;
   pointer-events: none;
-  right: max(.5rem, (100vw - 90rem) / 2);
-  top: 10.75rem;
-  bottom: 1rem;
-  width: min(14vw, 13rem, 30dvh);
-  display: grid;
-  align-items: center;
+  height: var(--carpet-height);
+  background: var(--paper);
+  overflow: hidden;
 }
-.couple-rail svg { width: 100%; overflow: visible; }
+.couple-rail::before {
+  content: "";
+  position: absolute;
+  inset: 80% 0 5%;
+  background: linear-gradient(#8a192d, #bf3546 45%, #a22438);
+  border-block: 1px solid #831b2b;
+  box-shadow: inset 0 1px #edc488, inset 0 -1px #edc488, 0 2px 3px #57322424;
+}
+.couple-rail svg {
+  display: block;
+  position: relative;
+  margin-inline: auto;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+}
 .couple-rail:not(.kissing) .eyes-closed,
 .couple-rail.kissing .eyes-open { display: none; }
 @media (width < 80rem) {
-  .couple-rail { width: clamp(4rem, calc(50vw - 27rem), 11rem); }
+  :root { --carpet-height: clamp(3.5rem, 10svh, 5rem); }
 }
-@media (width < 64rem) {
-  body:has(.couple-rail) main { padding-right: clamp(3rem, 14vw, 5rem); }
-  .couple-rail { right: .1rem; width: clamp(3rem, 14vw, 5rem); }
-}
-@media (width < 32rem) {
-  body:has(.couple-rail) .details { padding-inline: .75rem .25rem; }
-  body:has(.couple-rail) .details h2 { font-size: 1.65rem; }
-  body:has(.couple-rail) .distances { font-size: .8rem; }
-  body:has(.couple-rail) .distances :is(th, td) { padding-inline: .2rem; }
-}
-body:has(.menu-toggle[aria-expanded="true"]) .couple-rail { visibility: hidden; }
 @media (prefers-reduced-motion: reduce), (max-height: 24rem) {
+  :root { --carpet-height: 0px; }
   .couple-rail { display: none; }
-  body:has(.couple-rail) main { padding-right: 0; }
 }
