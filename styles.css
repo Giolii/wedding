@@ -460,3 +460,36 @@ details p { padding-top: .4rem; }
 @media (max-width: 36rem) {
   .distances .destination { display: block; }
 }
+
+/* The illustrations live in the opposite margin from the section index. */
+.couple-rail {
+  position: fixed;
+  pointer-events: none;
+  right: max(.5rem, (100vw - 90rem) / 2);
+  top: 10.75rem;
+  bottom: 1rem;
+  width: min(14vw, 13rem, 30dvh);
+  display: grid;
+  align-items: center;
+}
+.couple-rail svg { width: 100%; overflow: visible; }
+.couple-rail:not(.kissing) .eyes-closed,
+.couple-rail.kissing .eyes-open { display: none; }
+@media (width < 80rem) {
+  .couple-rail { width: clamp(4rem, calc(50vw - 27rem), 11rem); }
+}
+@media (width < 64rem) {
+  body:has(.couple-rail) main { padding-right: clamp(3rem, 14vw, 5rem); }
+  .couple-rail { right: .1rem; width: clamp(3rem, 14vw, 5rem); }
+}
+@media (width < 32rem) {
+  body:has(.couple-rail) .details { padding-inline: .75rem .25rem; }
+  body:has(.couple-rail) .details h2 { font-size: 1.65rem; }
+  body:has(.couple-rail) .distances { font-size: .8rem; }
+  body:has(.couple-rail) .distances :is(th, td) { padding-inline: .2rem; }
+}
+body:has(.menu-toggle[aria-expanded="true"]) .couple-rail { visibility: hidden; }
+@media (prefers-reduced-motion: reduce), (max-height: 24rem) {
+  .couple-rail { display: none; }
+  body:has(.couple-rail) main { padding-right: 0; }
+}
