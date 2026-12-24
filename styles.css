@@ -40,7 +40,7 @@ section[id] { scroll-margin-top: 1.5rem; }
   gap: .5rem clamp(.75rem, 1.5vw, 1.75rem);
   max-width: 100rem;
   margin: auto;
-  padding: .75rem clamp(.75rem, 2vw, 2.5rem);
+  padding: .75rem clamp(.75rem, 2vw, 2.5rem) 0;
 }
 
 .wordmark {
@@ -54,7 +54,7 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   order: 1;
   flex: 0 0 100%;
   border-top: 1px solid var(--line);
-  padding-top: .6rem;
+  padding-top: .3rem;
   flex-wrap: nowrap;
   justify-content: space-between;
   gap: .75rem;
@@ -463,7 +463,7 @@ details p { padding-top: .4rem; }
 }
 
 /* The carpet stays above the compact section picker and the map. */
-:root { --carpet-height: clamp(4rem, 12svh, 7rem); }
+:root { --carpet-height: clamp(4rem, 10svh, 5.5rem); }
 html { scroll-padding-top: var(--carpet-height); }
 .couple-rail {
   position: sticky;
