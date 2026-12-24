@@ -20,6 +20,14 @@
     </g>
     <path d="M48 56C35 43 31 66 47 67" fill="#edac89"/>
   `;
+  const legs = bride => [0, 1].map(i => `
+    <g class="leg">
+      <path stroke-width="17"/>
+      <path stroke="${bride ? "#fac49e" : i ? "#343842" : "#23262e"}" stroke-width="13"/>
+      <path class="shoe" fill="${bride ? "#fff7e7" : "#191c22"}"
+            d="M-8 0H7Q18 3 16 9H-8Z"/>
+    </g>`).join("");
+
   rail.innerHTML = `
     <svg viewBox="0 0 220 208" fill="none" stroke="#493534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <defs>
@@ -36,44 +44,58 @@
       </defs>
       <g class="groom">
         <ellipse cx="61" cy="191" rx="40" ry="5" fill="#556048" opacity=".13" stroke="none"/>
-        <path fill="#242731" d="M43 128L43 182H57L65 147L72 182H86L82 128Z"/>
-        <path fill="#191c22" d="M42 180H58Q71 184 65 189H41ZM71 180H86Q103 183 95 189H71Z"/>
-        <path fill="#292e36" d="M49 82Q29 87 29 109L27 133L40 135L43 113L39 144L66 145L73 136L79 144L89 140L85 93L73 82Z"/>
-        <path fill="#fffdf4" d="M54 83L74 124L80 85Z"/>
-        <path fill="#464b54" d="M49 86L46 98L55 99L52 105L74 127L58 84ZM79 85L74 126L86 103L82 98L87 96Z"/>
-        <path fill="#18181d" d="M70 91L60 86L61 98L70 94L79 99V86Z"/>
-        <circle cx="72" cy="132" r="2" fill="#d1ac6f"/>
-        <path fill="#fff" d="M27 129L40 131V136L27 134Z"/>
-        <path fill="#efae86" d="M28 134Q25 147 36 144Q42 142 39 136Z"/>
+        ${legs(false)}
+        <g class="torso">
+          <path fill="#292e36" d="M49 82Q40 85 43 113L39 144L66 145L73 136L79 144L89 140L85 93L73 82Z"/>
+          <path fill="#fffdf4" d="M54 83L74 124L80 85Z"/>
+          <path fill="#464b54" d="M49 86L46 98L55 99L52 105L74 127L58 84ZM79 85L74 126L86 103L82 98L87 96Z"/>
+          <path fill="#18181d" d="M70 91L60 86L61 98L70 94L79 99V86Z"/>
+          <circle cx="72" cy="132" r="2" fill="#d1ac6f"/>
+          <g class="back-arm">
+            <path fill="#292e36" d="M48 87Q30 85 29 109L27 133L40 135L46 107"/>
+            <path fill="#fff" d="M27 129L40 131V136L27 134Z"/>
+            <path fill="#efae86" d="M28 134Q25 147 36 144Q42 142 39 136Z"/>
+        </g>
         <path fill="#506f50" d="M47 103L40 91L48 95L51 88L52 103Z"/>
         <use href="#blossom" transform="translate(48 99) scale(.65)"/>
-        <path fill="#292e36" d="M82 99Q86 116 99 119L96 131Q76 128 73 112"/>
-        <path fill="#fff" d="M97 118L102 119L100 131L95 131Z"/>
-        <path fill="#f5bc94" d="M101 119Q114 116 114 125Q113 132 100 130Z"/>
+        <g class="front-arm">
+          <path fill="#292e36" d="M82 99Q86 116 99 119L96 131Q76 128 73 112"/>
+          <path fill="#fff" d="M97 118L102 119L100 131L95 131Z"/>
+          <path fill="#f5bc94" d="M101 119Q114 116 114 125Q113 132 100 130Z"/>
+        </g>
         <g class="head">
           ${face(false)}
           <path fill="#352a2a" d="M42 50L50 58L51 43Q62 42 65 30C85 40 104 30 100 12Q94 18 83 14Q92 12 91 5C74 14 49 0 36 21Q20 25 30 53L38 64Q31 48 42 50Z"/>
           <path stroke="#725045" stroke-width="3" d="M38 35Q40 17 65 20Q75 22 85 21M34 39L34 44"/>
           <path stroke="#b4775e" stroke-width="1.5" d="M65 76L67 79M71 79L72 81M78 80L79 82M85 80L86 82"/>
         </g>
+        </g>
       </g>
       <g class="bride">
         <g transform="translate(220 0) scale(-1 1)">
           <ellipse cx="60" cy="191" rx="52" ry="6" fill="#556048" opacity=".13" stroke="none"/>
-          <path fill="#faffff" opacity=".85" stroke="#a0afa1" d="M27 32Q2 56 13 108Q20 154 4 178Q22 194 50 177L60 51Z"/>
-          <path fill="#442e2b" d="M29 28Q14 49 26 73Q36 88 26 105Q44 125 59 104L78 57Z"/>
-          <path fill="#f8c19c" d="M58 78L51 92Q40 95 39 116L52 117L58 104L80 110L83 93L74 79Z"/>
-          <path fill="url(#silk)" stroke="#8d968a" d="M47 101Q57 91 69 104Q77 93 84 101L78 121Q100 146 108 183Q70 199 9 184Q25 174 35 138L53 120Z"/>
-          <path stroke="#c5cdc1" d="M60 129Q55 166 39 181M69 131Q77 165 72 186M79 135Q90 161 91 182"/>
+          ${legs(true)}
+          <g class="torso">
+            <path class="veil" fill="#faffff" opacity=".85" stroke="#a0afa1" d="M27 32Q2 56 13 108Q20 154 4 178Q22 194 50 177L60 51Z"/>
+            <path fill="#442e2b" d="M29 28Q14 49 26 73Q36 88 26 105Q44 125 59 104L78 57Z"/>
+            <path fill="#f8c19c" d="M58 78L51 92Q40 95 39 116L52 117L58 104L80 110L83 93L74 79Z"/>
+            <g class="dress">
+              <path fill="url(#silk)" stroke="#8d968a" d="M47 101Q57 91 69 104Q77 93 84 101L78 121Q100 146 108 183Q70 199 9 184Q25 174 35 138L53 120Z"/>
+              <path stroke="#c5cdc1" d="M60 129Q55 166 39 181M69 131Q77 165 72 186M79 135Q90 161 91 182"/>
+          </g>
           <path fill="#abc1a3" stroke="#6b836a" d="M52 117H79V123H52Z"/>
-          <path fill="#fac49e" d="M79 97Q85 96 86 106Q89 116 105 118Q116 124 106 130Q81 129 76 108"/>
-          <path fill="#fac49e" d="M43 98Q35 103 33 126Q38 137 45 126L51 107"/>
-          <path stroke="#588059" stroke-width="5" d="M32 116L44 140M42 114L38 140"/>
-          <path fill="#669173" stroke="#487053" d="M35 120Q17 122 16 106Q28 106 35 120M38 119Q54 116 55 99Q42 99 38 119"/>
-          <circle fill="#ed9a89" stroke="#cb756a" cx="30" cy="107" r="8"/>
-          <use href="#blossom" transform="translate(41 107)"/>
-          <use href="#blossom" transform="translate(31 117) scale(.84)"/>
-          <circle fill="#eba195" stroke="#cc766f" cx="44" cy="118" r="6"/>
+          <g class="front-arm">
+            <path fill="#fac49e" d="M79 97Q85 96 86 106Q89 116 105 118Q116 124 106 130Q81 129 76 108"/>
+          </g>
+          <g class="back-arm">
+            <path fill="#fac49e" d="M43 98Q35 103 33 126Q38 137 45 126L51 107"/>
+            <path stroke="#588059" stroke-width="5" d="M32 116L44 140M42 114L38 140"/>
+            <path fill="#669173" stroke="#487053" d="M35 120Q17 122 16 106Q28 106 35 120M38 119Q54 116 55 99Q42 99 38 119"/>
+            <circle fill="#ed9a89" stroke="#cb756a" cx="30" cy="107" r="8"/>
+            <use href="#blossom" transform="translate(41 107)"/>
+            <use href="#blossom" transform="translate(31 117) scale(.84)"/>
+            <circle fill="#eba195" stroke="#cc766f" cx="44" cy="118" r="6"/>
+          </g>
           <g class="head">
             ${face(true)}
             <path fill="#412c2a" d="M42 51Q22 54 43 70Q49 86 32 94Q38 85 27 68C8 32 42 2 74 16Q103 15 104 47Q89 43 78 26Q75 43 52 48L48 59Z"/>
@@ -83,6 +105,7 @@
             <use href="#blossom" transform="translate(27 41) scale(.8)"/>
             <use href="#blossom" transform="translate(33 30)"/>
             <use href="#blossom" transform="translate(45 24) scale(.65)"/>
+          </g>
           </g>
         </g>
       </g>
@@ -99,6 +122,45 @@
   const heads = rail.querySelectorAll(".head");
   const heart = rail.querySelector(".kiss-heart");
   const clamp = n => Math.min(1, Math.max(0, n));
+  // The same scroll position always produces the same pose in either direction.
+  function walker(person) {
+    const torso = person.querySelector(".torso");
+    const back = person.querySelector(".back-arm");
+    const front = person.querySelector(".front-arm");
+    const dress = person.querySelector(".dress");
+    const veil = person.querySelector(".veil");
+    const feet = Array.from(person.querySelectorAll(".leg"), leg => ({
+      lines: leg.querySelectorAll("path:not(.shoe)"),
+      shoe: leg.querySelector(".shoe")
+    }));
+    return (phase, amount) => {
+      const swing = Math.cos(phase) * amount;
+      const lift = Math.sin(phase);
+      const bounce = -4 * lift * lift * amount;
+      torso.setAttribute("transform", `translate(0 ${bounce})`);
+      back.setAttribute("transform", `rotate(${swing * 20} 45 96)`);
+      front.setAttribute("transform", `rotate(${-swing * 17} 80 101)`);
+      if (dress) {
+        dress.setAttribute("transform", `translate(0 100) scale(1 ${1 - .16 * amount}) skewX(${swing * 4}) translate(0 -100)`);
+        veil.setAttribute("transform", `rotate(${amount * 3 + swing * 3} 30 38)`);
+      }
+
+      feet.forEach(({lines, shoe}, i) => {
+        const side = i ? -1 : 1;
+        // Only the passing foot lifts. The supporting shoe stays on the ground.
+        const step = Math.max(0, side * lift) * amount;
+        const hip = i ? 57 : 70;
+        const foot = (i ? 50 : 78) * (1 - amount) + 64 * amount - side * swing * 21;
+        const knee = (hip + foot) / 2 + step * 12;
+        const ankle = 180 - step * 11;
+        const leg = `M${hip} ${135 + bounce} L${knee} ${158 + bounce} L${foot} ${ankle}`;
+        for (const line of lines) line.setAttribute("d", leg);
+        shoe.setAttribute("transform", `translate(${foot} ${ankle}) rotate(${step * swing * 24 * side})`);
+      });
+    };
+  }
+  const walkGroom = walker(groom);
+  const walkBride = walker(bride);
   let frame;
   function render() {
     frame = null;
@@ -112,6 +174,10 @@
     const center = 44 * clamp((offset - 85) / 120) - 6 * clamp(offset / 22);
     groom.setAttribute("transform", `translate(${center} ${-offset})`);
     bride.setAttribute("transform", `translate(${-center} ${offset})`);
+    const stride = scrollY * 2 * Math.PI / 480;
+    const amount = clamp(scrollY / 65) * clamp((.94 - progress) / .07);
+    walkGroom(stride, amount);
+    walkBride(stride + Math.PI, amount);
     const lean = clamp((progress - .945) / .045);
     for (const head of heads) head.setAttribute("transform", `translate(${lean * 4} 0)`);
     rail.classList.toggle("kissing", lean > .65);
