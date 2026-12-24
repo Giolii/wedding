@@ -3,7 +3,7 @@
 
   // Draw both profiles in the same coordinates, then mirror the bride.
   const face = (bride) => `
-    <path fill="url(#skin)" d="M39 57Q32 18 70 18Q101 18 102 48L103 55Q110 60 103 62L103 68Q102 86 80 86Q51 85 39 57Z"/>
+    <path fill="url(#skin)" d="M39 57Q32 18 70 18Q101 18 102 48Q104 58 103 68Q102 86 80 86Q51 85 39 57Z"/>
     <ellipse cx="82" cy="68" rx="9" ry="5" fill="#ee9180" opacity=".62" stroke="none"/>
     <path d="M79 45Q86 40 93 45" fill="none" stroke-width="2.6"/>
     <g class="eyes-open">
@@ -58,7 +58,7 @@
           <path fill="#fffdf6" d="M43 84L70 126L80 83Z"/>
           <path fill="${brideSide ? "#668977" : "#8f3d4d"}" d="M61 91L70 98L77 91V115L70 126Z"/>
           <path fill="#384864" d="M43 82L37 96L46 98L43 105L70 130Z"/>`}
-        <path fill="url(#skin)" d="M25 48Q20 12 60 11Q101 10 100 54L106 61L101 64Q96 93 63 87Q31 84 25 48Z"/>
+        <path fill="url(#skin)" d="M25 48Q20 12 60 11Q101 10 100 54Q102 59 101 64Q96 93 63 87Q31 84 25 48Z"/>
         ${blonde ? `
           <path fill="#edc47a" d="M74 19Q85 34 101 43Q102 15 78 11C43-3 13 15 17 55Q21 84 7 89Q22 102 41 87Q31 83 35 51Q57 46 74 19Z"/>
           <path stroke="#ffedbd" stroke-width="5" d="M29 42Q33 18 62 13M30 65Q32 83 22 87"/>
@@ -87,7 +87,6 @@
   const relative = (role, x, size, suit, hair) => {
     const child = role === "nephew";
     const sister = role.endsWith("sister");
-    const brideSister = role === "bride-sister";
     const bun = role === "updo-sister";
     const fullBeard = role === "brother-in-law";
     return `
@@ -110,10 +109,10 @@
           <path fill="#fffaf4" d="M44 82L71 129L81 82Z"/>
           <path fill="${child ? "#a83842" : "#242737"}" d="M69 93L55 87V101L69 96L82 101V87Z"/>`}
         <g transform="${child ? "translate(-18 -32) scale(1.32)" : ""}">
-          <path fill="url(#skin)" d="M25 47Q20 10 63 11Q101 10 101 54${brideSister ? "Q102 59 101 64" : "L106 61L101 64"}Q98 92 62 87Q28 84 25 47Z"/>
+          <path fill="url(#skin)" d="M25 47Q20 10 63 11Q101 10 101 54Q102 59 101 64Q98 92 62 87Q28 84 25 47Z"/>
           <path fill="${hair}" d="${sister ?
             (bun ? "M29 63Q2 26 41 10Q76-5 101 37Q79 32 72 21Q58 41 36 47Z" :
-            `M25 112C8 74 6 18 44 10Q87-5 ${brideSister ? "100 39" : "104 41"}Q84 37 75 20Q58 43 41 45L44 107L32 96Z`) :
+            `M25 112C8 74 6 18 44 10Q87-5 100 39Q84 37 75 20Q58 43 41 45L44 107L32 96Z`) :
             child ? "M28 63Q10 49 24 23Q33 4 54 9Q85-5 102 26L98 43L85 24Q89 36 76 42L74 26Q65 39 41 41Z" :
             fullBeard ? "M28 55Q12 26 39 18Q72-8 105 12Q104 35 68 28L45 33L38 55Z" :
             "M29 57Q10 20 49 9Q81 2 102 30L50 27L39 54Z"}"/>
