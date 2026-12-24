@@ -26,6 +26,55 @@
             d="M-8 0H7Q18 3 16 9H-8Z"/>
     </g>`).join("");
 
+  // Formal portraits facing the couple. Each hand pivots at the elbow.
+  const parent = mother => {
+    const suit = mother ? "#435880" : "#202e4a";
+    const arm = (near) => `
+      <g transform="translate(${near ? "43 125" : "92 137"})">
+        <g class="clap">
+          <path stroke-width="19" d="M0 0H40"/>
+          <path stroke="${suit}" stroke-width="15" d="M0 0H40"/>
+          <path stroke="#fffaf0" stroke-width="11" d="M38 0H43"/>
+          <path fill="url(#skin)" d="M42-6L50-9Q55-10 54-6H62Q71-5 64 4Q59 8 42 6Z"/>
+        </g>
+      </g>`;
+    return `
+      <g transform="translate(${mother ? 102 : 0} ${mother ? 33 : 19}) scale(${mother ? .82 : .895})">
+        <ellipse cx="58" cy="191" rx="42" ry="5" fill="#556048" opacity=".14" stroke="none"/>
+        <path fill="#262330" d="M34 170H52L62 186Q64 192 32 189ZM67 170H82L96 185Q98 191 66 189Z"/>
+        ${mother ? `
+          <path fill="#303f63" d="M39 120L26 179Q63 189 97 179L78 120Z"/>
+          <path fill="#93715a" d="M22 37Q11 52 16 98L56 90L58 42Z"/>` : `
+          <path fill="#182238" d="M33 130H83L86 181H64L57 145L54 181H31Z"/>`}
+        <path stroke-width="14" stroke="${suit}" d="M76 101L92 137"/>
+        ${arm(false)}
+        <path fill="${suit}" d="M45 80Q20 85 29 126L32 145H88L86 99Q85 85 71 80Z"/>
+        ${mother ? `
+          <path stroke="#efdfc9" stroke-width="5" d="M43 85Q59 118 77 86"/>
+          <use href="#blossom" transform="translate(43 95) scale(.8)"/>` : `
+          <path fill="#fffdf6" d="M43 84L70 126L80 83Z"/>
+          <path fill="#8f3d4d" d="M61 91L70 98L77 91V115L70 126Z"/>
+          <path fill="#384864" d="M43 82L37 96L46 98L43 105L70 130Z"/>`}
+        <path fill="url(#skin)" d="M25 48Q20 12 60 11Q101 10 100 54L106 61L101 64Q96 93 63 87Q31 84 25 48Z"/>
+        ${mother ? `
+          <path fill="#aa8060" d="M26 69Q0 33 34 13Q78-9 101 34Q88 33 73 21Q60 43 37 45Z"/>
+          <path stroke="#e8cb99" stroke-width="5" d="M23 42Q29 15 68 13"/>
+          <circle cx="33" cy="67" r="5" fill="#fff7e4"/>
+          <g stroke="#584a4a" stroke-width="3" fill="#ffffff44">
+            <rect x="45" y="43" width="30" height="19" rx="8"/>
+            <rect x="81" y="43" width="22" height="19" rx="8"/>
+            <path d="M75 49H81M45 48L32 44"/>
+          </g>` : `
+          <path fill="#d2d3cf" stroke="#878583" d="M32 64Q7 33 39 14Q63-1 87 18Q44 8 43 43L37 56Z"/>
+          <path stroke="#797270" stroke-width="4" d="M50 42L66 39M85 39L96 41"/>`}
+        <path stroke-width="4" d="M57 54Q63 47 68 54M86 53Q91 47 95 53"/>
+        <ellipse cx="55" cy="66" rx="9" ry="4" stroke="none" fill="#eb8b73"/>
+        <path fill="#fff" d="M66 67Q78 71 91 66Q83 86 66 67Z"/>
+        <path stroke-width="15" stroke="${suit}" d="M34 103L43 125"/>
+        ${arm(true)}
+      </g>`;
+  };
+
   rail.innerHTML = `
     <svg viewBox="0 -58 220 286" fill="none" stroke="#493534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <defs>
@@ -40,6 +89,7 @@
           <circle r="2.6" fill="#dba253"/>
         </g>
       </defs>
+      <g class="parents">${parent(false)}${parent(true)}</g>
       <g class="groom">
         <ellipse cx="61" cy="191" rx="40" ry="5" fill="#556048" opacity=".13" stroke="none"/>
         ${legs(false)}
@@ -128,6 +178,8 @@
     </svg>`;
   const stage = rail.querySelector("svg");
 
+  const parents = rail.querySelector(".parents");
+  const hands = parents.querySelectorAll(".clap");
   const groom = rail.querySelector(".groom");
   const bride = rail.querySelector(".bride");
   const heads = rail.querySelectorAll(".head");
@@ -233,6 +285,17 @@
     // Pause within arm’s reach before closing the last gap for the kiss.
     const offset = (travel - 14) * (1 - clamp(progress / .85))
       + 14 * (1 - ease((progress - .94) / .035));
+    // Let the groom clear the guests before they appear, even on narrow screens.
+    const welcome = ease((travel - offset - 202) / 65);
+    parents.setAttribute("transform", `translate(${-travel + 6} ${(1 - welcome) * 35})`);
+    parents.setAttribute("opacity", welcome);
+    if (welcome > 0) {
+      hands.forEach((hand, i) => {
+        const clap = (1 - Math.cos(scrollY / 32 + (i < 2 ? 0 : 1.3))) / 2;
+        const angle = i % 2 ? -16 - 27 * clap : -55 - 37 * clap;
+        hand.setAttribute("transform", `rotate(${angle})`);
+      });
+    }
     liftVeil(progress, offset);
     groom.setAttribute("transform", `translate(${-offset} 0)`);
     bride.setAttribute("transform", `translate(${offset} 0)`);
