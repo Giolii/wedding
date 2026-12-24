@@ -37,30 +37,32 @@ section[id] { scroll-margin-top: 1.5rem; }
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: .5rem 1.5rem;
-  max-width: 90rem;
+  gap: .5rem clamp(.75rem, 1.5vw, 1.75rem);
+  max-width: 100rem;
   margin: auto;
-  padding: 1rem clamp(1.25rem, 5vw, 4rem);
+  padding: .75rem clamp(.75rem, 2vw, 2.5rem);
 }
 
 .wordmark {
-  font: clamp(2rem, 4vw, 2.5rem)/1.1 var(--script);
+  font: clamp(2rem, 2.65vw, 2.5rem)/1.1 var(--script);
+  white-space: nowrap;
   text-decoration: none;
 }
 nav { display: flex; flex-wrap: wrap; gap: .35rem clamp(.8rem, 3vw, 2rem); }
 nav a { padding: .35rem 0; font-size: .9rem; }
 #sections {
-  order: 1;
-  flex-basis: 100%;
+  flex: 1;
+  flex-wrap: nowrap;
   justify-content: space-between;
-  gap: .25rem .85rem;
-  border-top: 1px solid var(--line);
-  padding-top: .6rem;
+  gap: .75rem;
 }
 #sections a {
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
+  gap: .35rem;
+  font-size: clamp(.81rem, .98vw, .91rem);
+  line-height: 1.25;
+  text-wrap: balance;
   min-height: 2.75rem;
   color: var(--green);
   text-decoration: none;
@@ -79,24 +81,26 @@ nav a { padding: .35rem 0; font-size: .9rem; }
 }
 .menu-toggle::before { content: "☰"; margin-right: .5rem; }
 .menu-toggle[aria-expanded="true"]::before { content: "×"; }
-@media (78rem < width <= 87rem) {
-  .site-header { padding-inline: 2vw; }
-  #sections { column-gap: .6rem; }
-  #sections a { font-size: .85rem; }
-}
 @media (max-width: 78rem) {
-  #sections { flex-direction: column; }
+  #sections {
+    order: 1;
+    flex: 0 0 100%;
+    flex-direction: column;
+    gap: .25rem;
+    border-top: 1px solid var(--line);
+    padding-top: .6rem;
+  }
+  #sections a { font-size: .9rem; }
   .menu-toggle { margin-left: auto; }
 }
 @media (max-width: 38rem) {
   .site-header { gap: .5rem; }
-  .wordmark { flex-basis: 100%; text-align: center; }
-  .menu-toggle { margin-left: 0; padding-inline: .55rem; }
-  .languages a { padding-inline: .35rem; }
+  .menu-toggle { padding-inline: .55rem; }
 }
-@media (max-width: 23rem) {
-  .site-header { padding-inline: .6rem; }
-  .languages a { font-size: .78rem; gap: .2rem; }
+@media (max-width: 26rem) {
+  .wordmark { font-size: clamp(1.55rem, 7.3vw, 1.9rem); }
+  .menu-toggle { font-size: 0; width: 2.75rem; }
+  .menu-toggle::before { margin: 0; font-size: 1.1rem; }
 }
 :is(#sections, #section-links) a::before,
 .details h2::before {
@@ -213,9 +217,8 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .35rem;
+  min-width: 2.75rem;
   min-height: 2.75rem;
-  padding: .35rem .65rem;
   border-radius: .4rem;
   font-size: .85rem;
   font-weight: 600;

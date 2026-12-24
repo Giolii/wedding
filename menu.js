@@ -36,7 +36,7 @@
   links.hidden = false;
   links.setAttribute("aria-label", document.documentElement.lang === "it" ? "Indice" : "Page sections");
   sidebar.append(picker, links);
-  header.after(sidebar);
+  carpet.after(sidebar);
 
   const items = Array.from(links.querySelectorAll("a"), link => ({
     link,
@@ -68,7 +68,7 @@
   let current;
   function trackSection() {
     const barHeight = carpet.offsetHeight;
-    const hide = header.getBoundingClientRect().bottom > barHeight;
+    const hide = header.getBoundingClientRect().bottom > 0;
     if (sidebar.hidden !== hide) {
       sidebar.hidden = hide;
       if (hide) expand(false);
