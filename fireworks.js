@@ -23,7 +23,7 @@
     canvas.height = innerHeight * scale;
     canvas.setAttribute("aria-hidden", "true");
     canvas.className = "fireworks";
-    canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1000";
+    canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1300";
     document.body.append(canvas);
     ctx.scale(scale, scale);
     ctx.lineCap = "round";
