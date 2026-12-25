@@ -86,6 +86,8 @@
   const relative = (role, x, size, suit, hair) => {
     const niece = role === "niece";
     const child = niece || role === "nephew";
+    const waves = role === "girlfriend";
+    const straight = role === "bride-sister";
     const dress = niece || role === "girlfriend" || role.endsWith("sister");
     const ponytail = role === "ponytail-sister";
     const bun = niece || role === "updo-sister";
@@ -98,7 +100,7 @@
         ${dress ? `
           <path fill="${suit}" d="M38 118Q27 151 18 181Q57 191 100 181L78 118Z"/>
           <path stroke="#fff" opacity=".25" d="M48 138L38 178M66 140L74 179"/>
-          ${niece ? "" : ponytail ? `
+          ${waves ? `<path fill="${hair}" d="M23 27C-3 53 22 58 5 85Q-8 110 21 125Q12 115 35 106L65 42Z"/>` : niece ? "" : ponytail ? `
             <path fill="${hair}" d="M32 29C-7 17 10 79 0 112Q25 107 22 63Q21 46 34 42Z"/>
             <path stroke="#ad7955" stroke-width="3" d="M20 37Q12 45 13 73L10 94"/>
             <path stroke="#241f22" stroke-width="7" d="M24 27L21 44"/>` : bun ? `<circle fill="${hair}" cx="21" cy="28" r="20"/>` :
@@ -107,7 +109,9 @@
         <path stroke-width="14" stroke="${suit}" d="M76 101L92 137"/>
         ${clappingArm(suit, false)}
         <path fill="${suit}" d="M44 80Q20 86 29 126L31 139H90L86 100Q85 85 72 80Z"/>
-        ${dress ? `
+        ${waves ? `
+          <path fill="url(#skin)" d="M78 82Q50 75 34 86Q24 94 29 110Z"/>
+          <path stroke="#8c0c27" stroke-width="5" d="M32 130H87M44 111L77 92M52 118L78 96"/>` : dress ? `
           <path stroke="#eac891" stroke-width="4" d="M32 130H87M43 85Q59 111 79 85"/>
           <use href="#blossom" transform="translate(61 98) scale(.68)"/>` : `
           <path fill="#fffaf4" d="M44 82L71 129L81 82Z"/>
@@ -117,13 +121,19 @@
           <path fill="${child ? "#a83842" : "#242737"}" d="M69 93L55 87V101L69 96L82 101V87Z"/>`}`}
         <g transform="${child ? "translate(-18 -32) scale(1.32)" : ""}">
           ${niece ? `<path fill="${hair}" d="M48 18Q32-14 11 2Q-2 12 5 44Q10 22 38 26Z"/><use href="#blossom" transform="translate(40 12) scale(1.4)"/>` : ""}
-          <path fill="url(#skin)" d="M25 47Q20 10 63 11Q101 10 101 54Q102 59 101 64Q98 92 62 87Q28 84 25 47Z"/>
+          <path fill="url(#skin)" d="M25 47Q20 10 63 11Q101 10 101 54Q102 59 101 64${waves ? "Q99 81 77 90L62 87" : "Q98 92 62 87"}Q28 84 25 47Z"/>
           <path fill="${hair}" d="${dress ?
-            (ponytail ? "M31 64C2 28 42-9 83 15Q95 20 100 34Q78 15 66 34Q56 48 43 50L39 61Z" : bun ? "M29 63Q2 26 41 10Q76-5 101 37Q79 32 72 21Q58 41 36 47Z" :
+            (waves ? "M40 59C25 72 55 95 22 114C36 90 4 86 19 58C-2 14 53-10 84 14Q97 20 100 36Q82 32 75 20Q71 43 40 45Z" :
+            straight ? "M17 124L18 44Q21 6 59 7Q92 6 100 36Q68 30 53 19L43 44L38 119Z" :
+            ponytail ? "M31 64C2 28 42-9 83 15Q95 20 100 34Q78 15 66 34Q56 48 43 50L39 61Z" : bun ? "M29 63Q2 26 41 10Q76-5 101 37Q79 32 72 21Q58 41 36 47Z" :
             `M25 112C8 74 6 18 44 10Q87-5 100 39Q84 37 75 20Q58 43 41 45L44 107L32 96Z`) :
             child ? "M28 63Q10 49 24 23Q33 4 54 9Q85-5 102 26L98 43L85 24Q89 36 76 42L74 26Q65 39 41 41Z" :
             fullBeard ? "M28 55Q12 26 39 18Q72-8 105 12Q104 35 68 28L45 33L38 55Z" :
             "M29 57Q10 20 49 9Q81 2 102 30L50 27L39 54Z"}"/>
+          ${waves ? `<path stroke="#72505a" stroke-width="4" d="M25 42Q49 34 62 17M27 62Q24 70 32 84"/>
+            <path stroke="#562838" stroke-width="3" d="M53 42Q60 37 68 40M83 39L95 41"/>` : ""}
+          ${straight ? `<path stroke="#845539" stroke-width="3" d="M47 17Q24 27 25 56L24 110M60 15L86 27"/>
+            <use href="#blossom" transform="translate(32 39) scale(.85)"/>` : ""}
           ${ponytail ? `<path stroke="#b4825d" stroke-width="3" d="M28 34Q47 9 77 16M29 41Q45 37 65 23M32 49L49 42"/>` : ""}
           ${role === "groom-brother-in-law" ? `
             <path stroke="#a9aaab" stroke-width="4" d="M29 44L32 34M36 38L39 30M49 17L54 14M63 16L68 14"/>
@@ -135,10 +145,10 @@
               `<path fill="${hair}" opacity=".32" d="M36 57Q46 81 69 82Q90 86 100 70Q95 92 63 87Q39 82 36 57Z"/>`}
             <path stroke="${hair}" stroke-width="5" d="M52 42L69 40M84 40L96 42"/>`}
           <path stroke="${role === "nephew" ? "#284e39" : "#493534"}" stroke-width="4"
-                d="${child ? "M55 53Q60 47 65 53M85 53Q90 47 95 53" : "M55 54Q62 46 69 54M85 53Q91 46 96 53"}"/>
+                d="${waves ? "M51 49L56 52Q63 45 70 52M84 51Q90 45 97 51" : child ? "M55 53Q60 47 65 53M85 53Q90 47 95 53" : "M55 54Q62 46 69 54M85 53Q91 46 96 53"}"/>
           <ellipse cx="55" cy="63" rx="8" ry="4" fill="#ed8b75" stroke="none"/>
           ${role === "brother" ? '<circle cx="62" cy="65" r="2.6" fill="#502e25" stroke="none"/>' : ""}
-          <path fill="white" d="M66 67Q80 71 93 66Q82 86 66 67Z"/>
+          <path fill="white" stroke="${waves ? "#942241" : "#493534"}" d="${straight ? "M65 68Q77 73 91 65Q82 81 65 68Z" : waves ? "M60 65Q76 69 93 63Q80 89 60 65Z" : "M66 67Q80 71 93 66Q82 86 66 67Z"}"/>
         </g>
         <path stroke-width="15" stroke="${suit}" d="M34 103L43 125"/>
         ${clappingArm(suit, true)}
