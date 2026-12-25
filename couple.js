@@ -86,7 +86,7 @@
   const relative = (role, x, size, suit, hair) => {
     const niece = role === "niece";
     const child = niece || role === "nephew";
-    const dress = niece || role.endsWith("sister");
+    const dress = niece || role === "girlfriend" || role.endsWith("sister");
     const ponytail = role === "ponytail-sister";
     const bun = niece || role === "updo-sister";
     const fullBeard = role === "brother-in-law";
@@ -180,12 +180,16 @@
         <g transform="translate(220 0) scale(-1 1)">
           <g class="family">
             <g class="parents bride-parents" data-edge="200">${pairHeart(94)}${parent(false, true)}${parent(true, true)}</g>
-            <g data-edge="373">${relative("brother", 253, .9, "#262936", "#322521")}</g>
-            <g data-edge="666">
-              ${pairHeart(531)}
-              ${relative("brother-in-law", 408, .91, "#50435d", "#603d30")}
-              ${relative("bride-sister", 554, .84, "#384e79", "#352321")}
-              ${relative("nephew", 499, .5, "#7596bc", "#402a22")}
+            <g data-edge="451">
+              ${pairHeart(345)}
+              ${relative("brother", 243, .9, "#262936", "#322521")}
+              ${relative("girlfriend", 340, .83, "#b81531", "#30202a")}
+            </g>
+            <g data-edge="772">
+              ${pairHeart(637)}
+              ${relative("brother-in-law", 514, .91, "#50435d", "#603d30")}
+              ${relative("bride-sister", 660, .84, "#384e79", "#352321")}
+              ${relative("nephew", 605, .5, "#7596bc", "#402a22")}
             </g>
           </g>
         </g>
