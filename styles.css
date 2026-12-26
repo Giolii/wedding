@@ -46,6 +46,9 @@ section[id] { scroll-margin-top: 1.5rem; }
 .wordmark {
   color: #52654e;
   font: clamp(2rem, 2.65vw, 2.5rem)/1.1 var(--script);
+  margin-inline-end: 1.5rem;
+  transform: scaleX(1.18);
+  transform-origin: left center;
   white-space: nowrap;
   text-decoration: none;
 }
@@ -111,6 +114,10 @@ nav a { padding: .35rem 0; font-size: .9rem; }
 }
 @media (max-width: 38rem) {
   .site-header { gap: .5rem; }
+  .wordmark {
+    margin-inline-end: .75rem;
+    transform: scaleX(1.1);
+  }
   .menu-toggle { padding-inline: .55rem; }
 }
 @media (max-width: 26rem) {
