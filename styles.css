@@ -238,6 +238,35 @@ nav a { padding: .35rem 0; font-size: .9rem; }
   outline-offset: -1px;
 }
 
+#welcome {
+  position: relative;
+  overflow: clip;
+}
+
+@media (min-width: 56rem) {
+  #welcome::before,
+  #welcome::after {
+    content: "";
+    position: absolute;
+    width: min(17.3vw, 14.7rem);
+    aspect-ratio: 180 / 440;
+    background: url("flowers.webp") center / contain no-repeat;
+    opacity: .72;
+    pointer-events: none;
+  }
+  #welcome::before {
+    top: .75rem;
+    left: -1.625rem;
+    transform: rotate(27deg);
+  }
+  #welcome::after {
+    top: 9rem;
+    right: -1.625rem;
+    width: min(15.5vw, 13.2rem);
+    transform: scaleX(-1) rotate(27deg);
+  }
+}
+
 .invitation {
   padding: 1rem 1rem .5rem;
   text-align: center;
