@@ -250,7 +250,7 @@ nav a { padding: .35rem 0; font-size: .9rem; }
     position: absolute;
     width: min(17.3vw, 14.7rem);
     aspect-ratio: 180 / 440;
-    background: url("flowers.webp") center / contain no-repeat;
+    background: url("olive-branch.webp") center / contain no-repeat;
     opacity: .72;
     pointer-events: none;
   }
@@ -385,6 +385,53 @@ h1 span:not(.couple-connector) {
   padding-block: 2rem;
   border-bottom: 1px solid var(--line);
 }
+@media (min-width: 80rem) {
+  main { overflow-x: clip; }
+  :is(#schedule, #travel, #stay, #explore) { position: relative; }
+  :is(#schedule, #travel, #stay, #explore)::before {
+    content: "";
+    position: absolute;
+    width: var(--sprig-width);
+    aspect-ratio: 180 / 440;
+    top: var(--sprig-top);
+    background: var(--sprig-image) center / contain no-repeat;
+    opacity: .72;
+    pointer-events: none;
+  }
+  :is(#schedule, #stay)::before {
+    right: calc(50% - 50vw - 1.625rem);
+    transform: scaleX(-1) rotate(var(--sprig-angle));
+  }
+  :is(#travel, #explore)::before {
+    left: calc(50% - 50vw - 1.625rem);
+    transform: rotate(var(--sprig-angle));
+  }
+  #schedule {
+    --sprig-width: 9.7rem;
+    --sprig-top: -2.8rem;
+    --sprig-angle: 51deg;
+    --sprig-image: url("olive-sprig.webp");
+  }
+  #travel {
+    --sprig-width: 11.9rem;
+    --sprig-top: .3rem;
+    --sprig-angle: 16deg;
+    --sprig-image: url("olive-shoot.webp");
+  }
+  #stay {
+    --sprig-width: 10.4rem;
+    --sprig-top: -2.2rem;
+    --sprig-angle: 42deg;
+    --sprig-image: url("olive-shoot.webp");
+  }
+  #explore {
+    --sprig-width: 9.7rem;
+    --sprig-top: .9rem;
+    --sprig-angle: 48deg;
+    --sprig-image: url("olive-sprig.webp");
+  }
+}
+
 .details h2 {
   display: flex;
   align-items: flex-start;
