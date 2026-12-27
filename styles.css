@@ -430,6 +430,7 @@ h1 span:not(.couple-connector) {
 @media (max-width: 24rem) {
   .providers li { column-gap: .5rem; font-size: .875rem; }
 }
+.providers { max-width: 24rem; }
 .providers li {
   display: grid;
   grid-template-columns: 1fr auto auto;
