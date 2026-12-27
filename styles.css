@@ -466,6 +466,7 @@ details[open] summary { color: var(--green); font-weight: 600; }
   border-radius: .5rem;
   background: var(--wash);
 }
+.guide-photos .guide-photo-uncropped { object-fit: contain; background: transparent; }
 @media (max-width: 36rem) {
   .guide-photos.cols-3:has(:nth-child(6)) { grid-template-columns: repeat(2, 1fr); }
 }
