@@ -569,3 +569,5 @@ html { scroll-padding-top: var(--carpet-height); }
   :root { --carpet-height: 0px; }
   .couple-rail { display: none; }
 }
+
+#explore a { font-weight: 700; }
